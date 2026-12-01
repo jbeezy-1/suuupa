@@ -87,6 +87,11 @@ export async function fetchKTCPages(base) {
       console.log(`[ktc-debug] def: ${ctx("function ktcFetchPlayerPool", 900)}`);
       console.log(`[ktc-debug] version: ${ctx("playersVersion =", 200)}`);
       console.log(`[ktc-debug] scripts: ${[...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(m => m[1]).join(" ")}`);
+      try {
+        const src = (html.match(/src="(\/early\/dataCache\.js[^"]*)"/) || [])[1];
+        if (src) { const js = await fetchRaw("https://keeptradecut.com" + src, true); const i = js.indexOf("ktcFetchPlayerPool");
+          console.log(`[ktc-debug] dataCache.js ${js.length} bytes: ${js.slice(Math.max(0, i - 200), i + 2500).replace(/\s+/g, " ")}`); }
+      } catch (e) { console.log("[ktc-debug] dataCache.js failed: " + e.message); }
       console.log(`[ktc-debug] fetch urls: ${[...html.matchAll(/fetch\(([^)]{0,200})\)/g)].map(m => m[1]).slice(0, 8).join(" || ")}`);
     }
     if (!arr) { console.log(`[ktc] page ${page}: ${html.length} bytes, no player list found. Start: ${html.slice(0, 300).replace(/\s+/g, " ")}`); break; }
