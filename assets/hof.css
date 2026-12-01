@@ -30,6 +30,7 @@
   --m-qb:#d85a50; --m-rb:#1f9e88; --m-wr:#5682dd; --m-te:#bd851c;
   color-scheme:dark}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--body);padding-inline:16px;padding-block:0 48px}
 .wrap{max-width:960px;margin:0 auto}
 .banner{background:var(--navy);color:var(--navy-fg);margin-inline:-16px;padding:22px 16px 18px;border-bottom:3px solid var(--brass)}
