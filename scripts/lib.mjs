@@ -1,0 +1,74 @@
+// Helpers shared by the nightly scripts.
+import fs from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+export const DATA = path.join(ROOT, "data");
+export const FIX = process.env.FIXTURE_DIR; // offline testing: read saved responses instead of the network
+const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
+
+export const sleep = ms => new Promise(r => setTimeout(r, ms));
+export const readJSON = async (f, fallback) => { try { return JSON.parse(await fs.readFile(f, "utf8")); } catch { return fallback; } };
+
+export async function fetchRaw(url, asText) {
+  if (FIX) {
+    const key = url.replace(/^https?:\/\//, "").replace(/[^a-z0-9]+/gi, "_").slice(0, 180);
+    try { const t = await fs.readFile(path.join(FIX, key + (asText ? ".html" : ".json")), "utf8"); return asText ? t : JSON.parse(t); }
+    catch { return null; }
+  }
+  let err;
+  for (let i = 0; i < 4; i++) {
+    try {
+      const res = await fetch(url, { headers: { "User-Agent": UA, Accept: asText ? "text/html" : "application/json" }, signal: AbortSignal.timeout(60000) });
+      if (res.status === 404) return null;
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return asText ? await res.text() : await res.json();
+    } catch (e) { err = e; await sleep(1500 * (i + 1)); }
+  }
+  throw new Error(`${url}: ${err?.message}`);
+}
+
+// Central-time labels. A run GitHub starts a little after midnight still counts as the previous evening.
+export const ctFmt = (d, opts) => d.toLocaleString("en-US", { timeZone: "America/Chicago", ...opts });
+export const NOW = new Date();
+export const SNAP_DAY = new Date(NOW.getTime() - 3 * 3600e3);
+export const YMD = ctFmt(SNAP_DAY, { year: "numeric", month: "2-digit", day: "2-digit" }).replace(/(\d+)\/(\d+)\/(\d+)/, "$3-$1-$2");
+export const DAY_LABEL = ctFmt(SNAP_DAY, { month: "short", day: "numeric", year: "numeric" });
+export const SHORT_DAY = ctFmt(SNAP_DAY, { month: "short", day: "numeric" });
+
+export const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+  .replace(/[.'’`]/g, "").replace(/\b(jr|sr|ii|iii|iv|v)\b/g, "").replace(/[^a-z0-9]/g, "");
+
+// KeepTradeCut pages embed their rankings as `var playersArray = [...]`.
+export function parsePlayersArray(html) {
+  const i = html.indexOf("playersArray");
+  if (i < 0) return null;
+  const start = html.indexOf("[", i);
+  let depth = 0, inStr = false, esc = false;
+  for (let j = start; j < html.length; j++) {
+    const c = html[j];
+    if (inStr) { if (esc) esc = false; else if (c === "\\") esc = true; else if (c === '"') inStr = false; continue; }
+    if (c === '"') inStr = true;
+    else if (c === "[") depth++;
+    else if (c === "]" && --depth === 0) return JSON.parse(html.slice(start, j + 1));
+  }
+  return null;
+}
+
+// All entries from a paged KTC rankings page, keyed by KTC's player id.
+export async function fetchKTCPages(base) {
+  const seen = new Map();
+  for (let page = 0; page < 10; page++) {
+    const html = await fetchRaw(`${base}${base.includes("?") ? "&" : "?"}page=${page}`, true);
+    if (!html) break;
+    const arr = parsePlayersArray(html);
+    if (!arr) break;
+    let added = 0;
+    for (const p of arr) { const id = p.playerID ?? p.slug ?? p.playerName; if (!seen.has(id)) { seen.set(id, p); added++; } }
+    if (!added) break;
+    if (!FIX) await sleep(800);
+  }
+  return [...seen.values()];
+}
+export const sfValue = p => Number(p.superflexValues?.value ?? p.superflexValues?.overallValue ?? NaN);

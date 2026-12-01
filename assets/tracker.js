@@ -264,6 +264,9 @@ function renderRook() {
     $("#rook").innerHTML = `<div><h2>Your ${S0} rookie picks</h2></div><div class="pk">${MYROOK.map(k => `<div class="stat"><div class="v">${slotLbl(k.round, k.slot)}</div><div class="k">${k.via ? "via " + esc(k.via) : "Own pick"} · KTC ${fmt(k.v)}</div></div>`).join("") || '<p class="note">No picks in this draft.</p>'}</div><p class="note">The ${S0} prospect board hasn't been added yet.</p>`;
     return;
   }
+  const researched = PROSPECTS.researchedAt ? new Date(PROSPECTS.researchedAt + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : PROSPECTS.asOf;
+  const log0 = (PROSPECTS.researchLog || [])[0];
+  const latest = log0 || (PROSPECTS.removed || []).length ? `<div class="flags">${log0 && log0.summary ? `<div class="flag info"><strong>Latest research, ${esc(log0.date)}</strong><span>${esc(log0.summary)}</span></div>` : ""}${(PROSPECTS.removed || []).length ? `<div class="flag"><strong>Off the board</strong><span>${PROSPECTS.removed.slice(0, 6).map(r => `${esc(r.name)} (${esc(r.reason)}, ${esc(r.date)})`).join("; ")}</span></div>` : ""}</div>` : "";
   const board = PROSPECTS.PROS.map((p, i) => ({ rk: i + 1, n: p[0], pos: p[1], sch: p[2], v: p[3], pff: p[4], ds: p[5], flag: p[6], note: p[7], alt: p[8], ex: p[9] || {}, ns: p[10] || 0 }));
   const near = r => MYROOK.filter(k => Math.abs(k.overall - r) <= 1);
   const win = r => near(r).map(k => slotLbl(k.round, k.slot));
@@ -279,7 +282,8 @@ function renderRook() {
     <div class="flag info"><strong>${MYROOK.length ? "Your draft capital" : "No picks yet"}</strong><span>${summary}</span></div>
     <div class="flag"><strong>Underclassmen can return to school</strong><span>Prospects tagged "may return" are draft-eligible but haven't committed. Final early-entry decisions come in January, so this board will shrink.</span></div>
   </div>
-  <div><h2>${S0} prospect board</h2><p class="note">${PROSPECTS.boardNote} Gold rows sit within one pick of your projected 1st- and 2nd-round slots; "in range" tags cover every round. Tap ★ to shortlist; your shortlist stays on this device. Board last researched ${esc(PROSPECTS.asOf)}; it isn't part of the nightly pull.</p></div>
+  <div><h2>${S0} prospect board</h2><p class="note">${PROSPECTS.boardNote} Gold rows sit within one pick of your projected 1st- and 2nd-round slots; "in range" tags cover every round. Tap ★ to shortlist; your shortlist stays on this device.</p><p class="note">Source versions in use: ${Object.entries({ bbgg: "The Big Board", pfk: "Play For Keeps", clutch: "Clutch Dynasty", ftp: "FantasyTrade.pro", ds: "Draft Sharks", dn: "Dynasty Nerds", kiper: "Mel Kiper" }).filter(([k]) => PROSPECTS.sourceVersions?.[k]).map(([k, l]) => `${l} (${esc(PROSPECTS.sourceVersions[k])})`).join(", ") || "see sources below"}, plus KeepTradeCut devy values.</p><p class="note">Updated nightly: KTC devy values as of ${esc(PROSPECTS.ktcAt || PROSPECTS.asOf)}; news, injury flags and the other boards last researched ${esc(researched)}. The order is recomputed every night from each source's ranks.</p></div>
+  ${latest}
   <div class="filters" role="group" aria-label="Position filter">${[["ALL", "All " + board.length], ...posCount.map(([p, c]) => [p, p + " " + c]), ["STAR", "★ Shortlist " + shortlist.size]].map(([k, l]) => `<button data-pos="${k}" aria-pressed="${rookPos === k}">${l}</button>`).join("")}</div>
   <div class="grp">${list.map(p => { const w = win(p.rk); const div = rookPos === "ALL" && (p.rk - 1) % NT === 0 ? `<h3><span>Round ${(p.rk - 1) / NT + 1} range</span><span>${p.rk}–${Math.min(p.rk + NT - 1, board.length)}</span></h3>` : ""; return `${div}<div class="prospect ${gold(p.rk) ? "win" : ""}"><div class="rk">${p.rk}</div>
     <div class="name"><span class="pos">${p.pos}</span>${esc(p.n)}${p.flag ? ` <span class="tag ${p.flag === "Injury" || p.flag === "Off-field" ? "bad" : p.flag === "Stock up" || p.flag === "Declared" ? "good" : "warn"}">${esc(p.flag)}</span>` : ""}${w.length ? ` <span class="tag mut">in range ${w.join(", ")}</span>` : ""}<div class="sub">${esc(p.sch)}${p.v ? ` · KTC ${fmt(p.v)}` : ""}${p.ds ? ` · Draft Sharks #${p.ds}` : ""}${p.alt ? ` · Dynasty Nerds #${p.alt}` : ""}${Object.entries(p.ex).map(([k, r]) => ` · ${BLAB[k] || k} #${r}`).join("")}${p.pff ? ` · Kiper #${p.pff}` : ""}${p.ns ? ` · ${p.ns} source${p.ns === 1 ? "" : "s"}` : ""}</div></div>
@@ -287,7 +291,8 @@ function renderRook() {
     <div class="nt">${esc(p.note)}</div></div>`; }).join("") || '<div class="prospect"><div></div><div class="sub">Nothing here yet. Tap ★ on a prospect to add them.</div></div>'}</div>
   <div><h2>${PROSPECTS.watchClass} class watch list</h2><p class="note">Highly valued devy players who aren't draft-eligible until ${PROSPECTS.watchClass}.</p></div>
   <div class="chips">${PROSPECTS.WATCH.map(w => `<span class="chip">${w[1]} ${esc(w[0])} · ${esc(w[2])} · ${fmt(w[3])}</span>`).join("")}</div>
-  <p class="note">Sources: ${PROSPECTS.sourcesHtml}</p>`;
+  ${(PROSPECTS.researchLog || []).some(l => l.sources?.length) ? `<p class="note">Recent nightly research sources: ${PROSPECTS.researchLog.flatMap(l => l.sources || []).slice(0, 20).filter(x => /^https:\/\//.test(x.url)).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`).join(", ")}.</p>` : ""}
+  ${PROSPECTS.sourcesHtml ? `<p class="note">Original board sources: ${PROSPECTS.sourcesHtml}</p>` : ""}`;
 }
 $("#rook").addEventListener("click", e => {
   const f = e.target.closest("[data-pos]"); if (f) { rookPos = f.dataset.pos; renderRook(); return; }

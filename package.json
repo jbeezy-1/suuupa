@@ -1,0 +1,13 @@
+{
+  "name": "suuupa-site",
+  "private": true,
+  "type": "module",
+  "description": "Nightly data pull for the SUUUPA league site",
+  "scripts": {
+    "build-data": "node scripts/build-data.mjs",
+    "update-prospects": "node scripts/update-prospects.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.16.0"
+  }
+}

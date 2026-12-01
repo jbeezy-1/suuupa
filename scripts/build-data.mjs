@@ -8,51 +8,17 @@
 
 import fs from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { ROOT, DATA, FIX, readJSON, fetchRaw, ctFmt, NOW as now, SNAP_DAY as snapDay, YMD as ymd, DAY_LABEL as dayLabel, norm, fetchKTCPages, sfValue } from "./lib.mjs";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const DATA = path.join(ROOT, "data");
-const FIX = process.env.FIXTURE_DIR;
 const SLEEPER = "https://api.sleeper.app/v1";
-const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 const UNRANKED = 300; // value used for players KTC doesn't rank
 const POS = ["QB", "RB", "WR", "TE"];
 
 const log = (...a) => console.log("[build]", ...a);
-const readJSON = async (f, fallback) => { try { return JSON.parse(await fs.readFile(f, "utf8")); } catch { return fallback; } };
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-
-async function fetchRaw(url, asText) {
-  if (FIX) {
-    const key = url.replace(/^https?:\/\//, "").replace(/[^a-z0-9]+/gi, "_").slice(0, 180);
-    try { const t = await fs.readFile(path.join(FIX, key + (asText ? ".html" : ".json")), "utf8"); return asText ? t : JSON.parse(t); }
-    catch { return null; }
-  }
-  let err;
-  for (let i = 0; i < 4; i++) {
-    try {
-      const res = await fetch(url, { headers: { "User-Agent": UA, Accept: asText ? "text/html" : "application/json" }, signal: AbortSignal.timeout(60000) });
-      if (res.status === 404) return null;
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return asText ? await res.text() : await res.json();
-    } catch (e) { err = e; await sleep(1500 * (i + 1)); }
-  }
-  throw new Error(`${url}: ${err?.message}`);
-}
 const sl = p => fetchRaw(SLEEPER + p, false);
-
-// ---------- time helpers (everything shown in Central time) ----------
-const ctFmt = (d, opts) => d.toLocaleString("en-US", { timeZone: "America/Chicago", ...opts });
-const now = new Date();
-// a run that GitHub starts a little after midnight still counts as the previous evening's pull
-const snapDay = new Date(now.getTime() - 3 * 3600e3);
-const ymd = ctFmt(snapDay, { year: "numeric", month: "2-digit", day: "2-digit" }).replace(/(\d+)\/(\d+)\/(\d+)/, "$3-$1-$2");
-const dayLabel = ctFmt(snapDay, { month: "short", day: "numeric", year: "numeric" });
 const stampLabel = ctFmt(now, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " CT";
 
 // ---------- names ----------
-const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
-  .replace(/[.'’`]/g, "").replace(/\b(jr|sr|ii|iii|iv|v)\b/g, "").replace(/[^a-z0-9]/g, "");
 const ord = n => { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
 const TIER = ["Early", "Mid", "Late"];
 const ADJ = v => 9999 * Math.pow(Math.max(0, v) / 9999, 1.2);
@@ -69,36 +35,10 @@ function makeAbbr(teams) {
 }
 
 // ---------- KTC ----------
-function parsePlayersArray(html) {
-  const i = html.indexOf("playersArray");
-  if (i < 0) return null;
-  const start = html.indexOf("[", i);
-  let depth = 0, inStr = false, esc = false;
-  for (let j = start; j < html.length; j++) {
-    const c = html[j];
-    if (inStr) { if (esc) esc = false; else if (c === "\\") esc = true; else if (c === '"') inStr = false; continue; }
-    if (c === '"') inStr = true;
-    else if (c === "[") depth++;
-    else if (c === "]" && --depth === 0) return JSON.parse(html.slice(start, j + 1));
-  }
-  return null;
-}
 async function fetchKTC() {
-  const seen = new Map();
-  for (let page = 0; page < 10; page++) {
-    const html = await fetchRaw(`https://keeptradecut.com/dynasty-rankings?page=${page}&filters=QB|WR|RB|TE|RDP&format=2`, true);
-    if (!html) break;
-    const arr = parsePlayersArray(html);
-    if (!arr) break;
-    let added = 0;
-    for (const p of arr) { const id = p.playerID ?? p.slug ?? p.playerName; if (!seen.has(id)) { seen.set(id, p); added++; } }
-    if (!added) break;
-    if (!FIX) await sleep(800);
-  }
-  const list = [...seen.values()].map(p => ({
-    name: p.playerName, pos: p.position, team: p.team,
-    value: Number(p.superflexValues?.value ?? p.superflexValues?.overallValue ?? NaN),
-  })).filter(p => p.name && Number.isFinite(p.value));
+  const list = (await fetchKTCPages("https://keeptradecut.com/dynasty-rankings?filters=QB|WR|RB|TE|RDP&format=2"))
+    .map(p => ({ name: p.playerName, pos: p.position, team: p.team, value: sfValue(p) }))
+    .filter(p => p.name && Number.isFinite(p.value));
   return list.length > 100 ? list : null;
 }
 function pickValuesFrom(list) {

@@ -50,6 +50,18 @@ jobs:
         if: steps.gate.outputs.pull == 'true'
         run: node scripts/build-data.mjs
 
+      - name: Install the Anthropic SDK (for the rookie research step)
+        if: steps.gate.outputs.pull == 'true'
+        run: npm ci --no-audit --no-fund
+
+      - name: Update the rookie board
+        if: steps.gate.outputs.pull == 'true'
+        # a problem here never blocks the rest of the nightly update
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/update-prospects.mjs
+
       - name: Commit the new data
         if: steps.gate.outputs.pull == 'true'
         run: |
@@ -67,6 +79,9 @@ jobs:
           PULL: ${{ steps.gate.outputs.pull }}
         run: |
           if [ "$EVENT" = "push" ] || [ "$PULL" = "true" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Leave build tools out of the published site
+        run: rm -rf node_modules
 
       - uses: actions/configure-pages@v5
         if: steps.deploy.outputs.go == 'true'
