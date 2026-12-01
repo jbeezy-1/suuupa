@@ -42,16 +42,34 @@ export const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(
 
 // KeepTradeCut pages embed their rankings as `var playersArray = [...]`.
 export function parsePlayersArray(html) {
-  const i = html.indexOf("playersArray");
-  if (i < 0) return null;
-  const start = html.indexOf("[", i);
+  // the page can mention playersArray more than once (an empty declaration, then the data); keep the biggest list
+  let best = null;
+  for (let i = html.indexOf("playersArray"); i >= 0; i = html.indexOf("playersArray", i + 12)) {
+    const start = html.indexOf("[", i);
+    if (start < 0 || start - i > 40) continue;
+    const arr = readArray(html, start);
+    if (arr && (!best || arr.length > best.length)) best = arr;
+  }
+  if (best && best.length) return best;
+  // fallback: the array that holds the first superflexValues object
+  const k = html.indexOf('"superflexValues"');
+  if (k > 0) {
+    for (let start = html.lastIndexOf("[{", k); start >= 0; start = html.lastIndexOf("[{", start - 1)) {
+      const arr = readArray(html, start);
+      if (arr && arr.length > 10) return arr;
+      if (k - start > 20000) break;
+    }
+  }
+  return best;
+}
+function readArray(html, start) {
   let depth = 0, inStr = false, esc = false;
   for (let j = start; j < html.length; j++) {
     const c = html[j];
     if (inStr) { if (esc) esc = false; else if (c === "\\") esc = true; else if (c === '"') inStr = false; continue; }
     if (c === '"') inStr = true;
     else if (c === "[") depth++;
-    else if (c === "]" && --depth === 0) return JSON.parse(html.slice(start, j + 1));
+    else if (c === "]" && --depth === 0) { try { return JSON.parse(html.slice(start, j + 1)); } catch { return null; } }
   }
   return null;
 }
@@ -65,7 +83,10 @@ export async function fetchKTCPages(base) {
     let arr = null;
     try { arr = parsePlayersArray(html); } catch (e) { console.log(`[ktc] parse error: ${e.message}`); }
     if (!arr) { console.log(`[ktc] page ${page}: ${html.length} bytes, no player list found. Start: ${html.slice(0, 300).replace(/\s+/g, " ")}`); break; }
-    if (page === 0) console.log(`[ktc] page 0: ${arr.length} entries; sample keys: ${Object.keys(arr[0] || {}).join(",")}`);
+    if (page === 0) {
+      const occ = []; for (let i = html.indexOf("playersArray"); i >= 0 && occ.length < 6; i = html.indexOf("playersArray", i + 12)) occ.push(html.slice(i, i + 80).replace(/\s+/g, " "));
+      console.log(`[ktc] page 0: ${html.length} bytes, ${arr.length} entries, superflexValues x${html.split('"superflexValues"').length - 1}; sample keys: ${Object.keys(arr[0] || {}).join(",")}; playersArray mentions: ${occ.join(" | ")}`);
+    }
     let added = 0;
     for (const p of arr) { const id = p.playerID ?? p.slug ?? p.playerName; if (!seen.has(id)) { seen.set(id, p); added++; } }
     if (!added) break;
