@@ -82,6 +82,13 @@ export async function fetchKTCPages(base) {
     if (!html) { console.log(`[ktc] ${base} page ${page}: no response`); break; }
     let arr = null;
     try { arr = parsePlayersArray(html); } catch (e) { console.log(`[ktc] parse error: ${e.message}`); }
+    if (!arr || !arr.length) {
+      const ctx = (needle, n = 500) => { const i = html.indexOf(needle); return i < 0 ? "(none)" : html.slice(Math.max(0, i - 100), i + n).replace(/\s+/g, " "); };
+      console.log(`[ktc-debug] def: ${ctx("function ktcFetchPlayerPool", 900)}`);
+      console.log(`[ktc-debug] version: ${ctx("playersVersion =", 200)}`);
+      console.log(`[ktc-debug] scripts: ${[...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(m => m[1]).join(" ")}`);
+      console.log(`[ktc-debug] fetch urls: ${[...html.matchAll(/fetch\(([^)]{0,200})\)/g)].map(m => m[1]).slice(0, 8).join(" || ")}`);
+    }
     if (!arr) { console.log(`[ktc] page ${page}: ${html.length} bytes, no player list found. Start: ${html.slice(0, 300).replace(/\s+/g, " ")}`); break; }
     if (page === 0) {
       const occ = []; for (let i = html.indexOf("playersArray"); i >= 0 && occ.length < 6; i = html.indexOf("playersArray", i + 12)) occ.push(html.slice(i, i + 80).replace(/\s+/g, " "));
