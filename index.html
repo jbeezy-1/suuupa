@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SUUUPA Team Tracker</title>
+<meta name="description" content="SUUUPA dynasty league team tracker, updated nightly from Sleeper and KeepTradeCut.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Libre+Franklin:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/tracker.css">
+<style>
+.mast .top{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;font-size:13px}
+.mast .teamsel{color:var(--turf-ink)}
+.mast .teamsel select{background:rgba(255,255,255,.12);color:var(--turf-ink);border:1px solid rgba(255,255,255,.45)}
+.mast .teamsel option{color:#121512;background:#fff}
+.mast a.hof{color:var(--turf-ink);font-weight:700;text-decoration:none;border-bottom:2px solid rgba(255,255,255,.5)}
+.mast a.hof:hover{border-color:#fff}
+nav a.navlink{flex:none;font:700 19px var(--display);color:var(--muted);padding:12px 8px 9px;text-decoration:none;white-space:nowrap;margin-left:auto}
+nav a.navlink:hover{color:var(--fg)}
+.loading{padding:40px 0;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="mast"><div class="in">
+  <div class="top"><span id="switch"></span><a class="hof" href="hall-of-fame.html" data-keep-team>Hall of Fame →</a></div>
+  <div><div class="lg" id="lg">SUUUPA</div><h1 id="tname">Team tracker</h1></div>
+  <div class="score" id="meta"></div>
+  <div class="asof" id="asof"></div>
+</div></header>
+<nav class="tabs"><div class="in" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="roster">My team</button>
+  <button role="tab" aria-selected="false" data-tab="score">Scoreboard</button>
+  <button role="tab" aria-selected="false" data-tab="stand">Standings</button>
+  <button role="tab" aria-selected="false" data-tab="movers">Value movers</button>
+  <button role="tab" aria-selected="false" data-tab="values">League values</button>
+  <button role="tab" aria-selected="false" data-tab="ana">Analytics</button>
+  <button role="tab" aria-selected="false" data-tab="picks">Draft capital</button>
+  <button role="tab" aria-selected="false" data-tab="rook">Rookie draft</button>
+  <a class="navlink" href="hall-of-fame.html" data-keep-team>Hall of Fame</a>
+</div></nav>
+<div class="wrap">
+<section id="roster"><p class="loading">Loading league data…</p></section>
+<section id="score" hidden></section>
+<section id="stand" hidden></section>
+<section id="movers" hidden></section>
+<section id="values" hidden></section>
+<section id="ana" hidden></section>
+<section id="picks" hidden></section>
+<section id="rook" hidden></section>
+</div>
+<script type="module" src="assets/tracker.js"></script>
+</body>
+</html>

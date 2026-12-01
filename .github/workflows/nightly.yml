@@ -1,0 +1,91 @@
+name: Nightly data pull
+
+on:
+  schedule:
+    # GitHub cron runs in UTC. 11:59 PM Central is 04:59 UTC during daylight time
+    # and 05:59 UTC during standard time; the gate below keeps only the right one.
+    - cron: "59 4 * * *"
+    - cron: "59 5 * * *"
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Is it 11:59 PM in Chicago?
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then echo "pull=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$EVENT" = "push" ]; then echo "pull=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          zone=$(TZ=America/Chicago date +%Z)
+          if { [ "$zone" = "CDT" ] && [ "$CRON" = "59 4 * * *" ]; } || { [ "$zone" = "CST" ] && [ "$CRON" = "59 5 * * *" ]; }; then
+            echo "pull=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipping: this trigger is for the other half of the year ($zone)."
+            echo "pull=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.pull == 'true'
+        with:
+          node-version: 22
+
+      - name: Pull Sleeper and KeepTradeCut data
+        if: steps.gate.outputs.pull == 'true'
+        run: node scripts/build-data.mjs
+
+      - name: Commit the new data
+        if: steps.gate.outputs.pull == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data config.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Nightly data pull $(TZ=America/Chicago date '+%b %-d, %Y')"
+          git push
+
+      - name: Skip deploy on off-season trigger
+        id: deploy
+        env:
+          EVENT: ${{ github.event_name }}
+          PULL: ${{ steps.gate.outputs.pull }}
+        run: |
+          if [ "$EVENT" = "push" ] || [ "$PULL" = "true" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/configure-pages@v5
+        if: steps.deploy.outputs.go == 'true'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.deploy.outputs.go == 'true'
+        with:
+          path: .
+
+    outputs:
+      go: ${{ steps.deploy.outputs.go }}
+
+  deploy:
+    needs: update
+    if: needs.update.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

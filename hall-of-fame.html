@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SUUUPA Hall of Fame</title>
+<meta name="description" content="SUUUPA dynasty league history: champions, records, rivalries, transactions and report cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Graduate&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/hof.css">
+<style>
+body{margin:0}
+.banner .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;font-size:13px;color:var(--navy-mut);padding-bottom:6px}
+.banner .teamsel select{background:var(--navy-2);color:var(--navy-fg);border:1px solid var(--navy-mut)}
+.banner a.back{color:var(--navy-fg);font-weight:600;text-decoration:none;border-bottom:2px solid var(--brass)}
+nav a.navlink{font:600 14px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:11px 10px 8px;white-space:nowrap;text-decoration:none;margin-left:auto}
+nav a.navlink:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="banner"><div class="in">
+  <div class="top"><a class="back" href="index.html" data-keep-team>← Team tracker</a><span id="switch"></span></div>
+  <div class="eyebrow">SUUUPA · Est. <span id="est"></span> · 12-team superflex dynasty · PPR</div>
+  <h1>Hall of <span>Fame</span></h1>
+  <div class="meta" id="bmeta">Loading league data…</div>
+</div></div>
+<nav><div class="in" role="tablist">
+  <button role="tab" data-tab="trophy" aria-selected="true">Trophy room</button>
+  <button role="tab" data-tab="records" aria-selected="false">Record book</button>
+  <button role="tab" data-tab="h2h" aria-selected="false">Head to head</button>
+  <button role="tab" data-tab="mgrs" aria-selected="false">Managers</button>
+  <button role="tab" data-tab="moves" aria-selected="false">Transactions</button>
+  <button role="tab" data-tab="draft" aria-selected="false">Draft history</button>
+  <button role="tab" data-tab="grades" aria-selected="false">Report cards</button>
+  <a class="navlink" href="index.html" data-keep-team>Team tracker</a>
+</div></nav>
+<section id="trophy"></section>
+<section id="records" hidden></section>
+<section id="h2h" hidden></section>
+<section id="mgrs" hidden></section>
+<section id="moves" hidden></section>
+<section id="draft" hidden></section>
+<section id="grades" hidden></section>
+<footer id="foot"></footer>
+</div>
+<script type="module" src="assets/hof.js"></script>
+</body>
+</html>
