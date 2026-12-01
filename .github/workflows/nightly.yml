@@ -54,6 +54,17 @@ jobs:
         if: steps.gate.outputs.pull == 'true'
         run: npm ci --no-audit --no-fund
 
+      - name: Pick up the weekly rookie research
+        if: steps.gate.outputs.pull == 'true'
+        continue-on-error: true
+        # the weekly Claude research session pushes to main, or to this branch if it can't
+        run: |
+          if git fetch -q --depth 1 origin rookie-research 2>/dev/null; then
+            new=$(git show FETCH_HEAD:data/prospects.json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).researchedAt||""))')
+            cur=$(node -e 'console.log(require("./data/prospects.json").researchedAt||"")')
+            if [[ "$new" > "$cur" ]]; then git show FETCH_HEAD:data/prospects.json > data/prospects.json; echo "Took research from $new"; else echo "Branch research ($new) is not newer than main ($cur)"; fi
+          else echo "No rookie-research branch"; fi
+
       - name: Update the rookie board
         if: steps.gate.outputs.pull == 'true'
         # a problem here never blocks the rest of the nightly update

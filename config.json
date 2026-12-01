@@ -4,7 +4,7 @@
   "founded": 2026,
   "historyDays": 400,
   "research": {
-    "enabled": true,
+    "enabled": false,
     "model": "claude-opus-5-5",
     "effort": "medium",
     "everyNDays": 7,

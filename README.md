@@ -45,22 +45,10 @@ Every night:
 
 - **KeepTradeCut devy values** are refreshed for every prospect and the watch list. This is free.
 - **The board is re-ranked** from each source's ranks. Each player's spot is his average rank; a board deep enough to have ranked him that left him off counts against him; Mel Kiper's top 25 gets a one-spot bump.
-- **Research (optional, needs an Anthropic API key):** Claude searches the web for injuries, early-entry and return-to-school news, risers and fallers, and newer versions of the seven ranking boards. It then updates flags, adds a dated sentence to each affected player's note, updates source ranks, adds missing prospects and removes players who return to school. The Rookie tab shows the night's summary, what came off the board and the sources it used.
-- **When the rookie draft happens**, the board moves on to the next class by itself. The research step rebuilds it from the sources.
+- **Research, weekly and free:** a scheduled Claude task runs every Tuesday at 10:31 PM CT on the repo owner's Claude plan, not the paid API. It searches for injuries, early-entry and return-to-school news, risers and fallers, and newer versions of the seven ranking boards. It updates flags, adds a dated sentence to each affected player's note, updates source ranks, adds missing prospects and removes players who go back to school. It then commits `data/prospects.json` to `main`, or to the `rookie-research` branch if it can't push to `main`. The nightly job picks it up at 11:59 PM either way. The Rookie tab shows the summary, who came off the board and the sources used.
+- **When the rookie draft happens**, the board moves on to the next class by itself, and the weekly research rebuilds it.
 
-Without the API key, the research step is skipped and everything else still runs.
-
-Settings in `config.json` → `research`:
-
-| Setting | Default | What it does |
-|---|---|---|
-| `enabled` | `true` | Turn the research step off without removing the key |
-| `everyNDays` | `7` | Research weekly (`7`), or every night (`1`) |
-| `model` | `claude-opus-5-5` | Claude model used |
-| `effort` | `medium` | How hard it thinks (`low`, `medium`, `high`) |
-| `maxSearches` / `maxFetches` | `12` / `8` | Caps on web searches and page reads per night |
-
-**Cost:** research is billed to your Anthropic API account. The rough, unmeasured estimate is $0.40–$1.00 a night, or about $10–30 a month. Check the real number in the Anthropic Console after the first few nights. With the current weekly setting (`everyNDays: 7`), expect a few dollars a month.
+The nightly script can also do the research itself through the paid Claude API: set `research.enabled` to `true` in `config.json` and add an `ANTHROPIC_API_KEY` repository secret. It's off. Its other settings (`everyNDays`, `model`, `effort`, `maxSearches`, `maxFetches`) are in the same block, and each run costs roughly $0.40–$1.00 (unmeasured).
 
 ## Hall of Fame across seasons
 
@@ -70,11 +58,10 @@ The pages show the current season. When the league moves to 2027, the script fol
 
 1. **Make the repo public:** Settings → General → Danger zone → Change visibility → Public. Free GitHub Pages needs a public repo (private works on GitHub Pro).
 2. **Turn on Pages:** Settings → Pages → Build and deployment → Source: **GitHub Actions**.
-3. **(Optional, for rookie research) Add your API key:** create a key at console.anthropic.com (Settings → API keys; the account needs billing set up), then in this repo go to Settings → Secrets and variables → Actions → New repository secret, name `ANTHROPIC_API_KEY`, and paste the key.
-4. **Run it once:** Actions → Nightly data pull → Run workflow. When it finishes (about 2–5 minutes), the site is at `https://jbeezy-1.github.io/suuupa/`.
-5. **Check the first run:** open the run and confirm the "Pull Sleeper and KeepTradeCut data" log says `KTC updated`, and the "Update the rookie board" log says `KTC devy: … players` (and `Research: …` if you added the key).
-6. **Share links:** send each manager `https://jbeezy-1.github.io/suuupa/?team=N` using the table above.
-7. **Get failure emails:** GitHub emails the repo owner when a scheduled run fails. Make sure Actions notifications are on (github.com/settings/notifications → Actions).
+3. **Run it once:** Actions → Nightly data pull → Run workflow. When it finishes (about 2–5 minutes), the site is at `https://jbeezy-1.github.io/suuupa/`.
+4. **Check the first run:** open the run and confirm the "Pull Sleeper and KeepTradeCut data" log says `KTC updated`, and the "Update the rookie board" log says `KTC devy: … players`.
+5. **Share links:** send each manager `https://jbeezy-1.github.io/suuupa/?team=N` using the table above.
+6. **Get failure emails:** GitHub emails the repo owner when a scheduled run fails. Make sure Actions notifications are on (github.com/settings/notifications → Actions).
 
 ## Running it locally
 
