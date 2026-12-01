@@ -74,36 +74,52 @@ function readArray(html, start) {
   return null;
 }
 
-// All entries from a paged KTC rankings page, keyed by KTC's player id.
+// KTC rankings. The page names a dataset version; the full player list then comes from
+// /<route>-rankings/player-pool. Older page versions embedded the list in the HTML, which is the fallback.
 export async function fetchKTCPages(base) {
+  const route = (base.match(/keeptradecut\.com\/(\w+)-rankings/) || [])[1] || "dynasty";
+  try {
+    const pool = await fetchKTCPool(route);
+    if (pool.length > 40) return pool;
+    console.log(`[ktc] ${route} player pool had ${pool.length} entries; trying the page itself`);
+  } catch (e) { console.log(`[ktc] ${route} player pool failed: ${e.message}`); }
   const seen = new Map();
   for (let page = 0; page < 10; page++) {
     const html = await fetchRaw(`${base}${base.includes("?") ? "&" : "?"}page=${page}`, true);
-    if (!html) { console.log(`[ktc] ${base} page ${page}: no response`); break; }
-    let arr = null;
-    try { arr = parsePlayersArray(html); } catch (e) { console.log(`[ktc] parse error: ${e.message}`); }
-    if (!arr || !arr.length) {
-      const ctx = (needle, n = 500) => { const i = html.indexOf(needle); return i < 0 ? "(none)" : html.slice(Math.max(0, i - 100), i + n).replace(/\s+/g, " "); };
-      console.log(`[ktc-debug] def: ${ctx("function ktcFetchPlayerPool", 900)}`);
-      console.log(`[ktc-debug] version: ${ctx("playersVersion =", 200)}`);
-      console.log(`[ktc-debug] scripts: ${[...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(m => m[1]).join(" ")}`);
-      try {
-        const src = (html.match(/src="(\/early\/dataCache\.js[^"]*)"/) || [])[1];
-        if (src) { const js = await fetchRaw("https://keeptradecut.com" + src, true); const i = js.indexOf("ktcFetchPlayerPool");
-          for (let k = 0; k < js.length; k += 1500) console.log(`[ktc-js ${k}] ${js.slice(k, k + 1500).replace(/\s+/g, " ")}`); }
-      } catch (e) { console.log("[ktc-debug] dataCache.js failed: " + e.message); }
-      console.log(`[ktc-debug] fetch urls: ${[...html.matchAll(/fetch\(([^)]{0,200})\)/g)].map(m => m[1]).slice(0, 8).join(" || ")}`);
-    }
-    if (!arr) { console.log(`[ktc] page ${page}: ${html.length} bytes, no player list found. Start: ${html.slice(0, 300).replace(/\s+/g, " ")}`); break; }
-    if (page === 0) {
-      const occ = []; for (let i = html.indexOf("playersArray"); i >= 0 && occ.length < 6; i = html.indexOf("playersArray", i + 12)) occ.push(html.slice(i, i + 80).replace(/\s+/g, " "));
-      console.log(`[ktc] page 0: ${html.length} bytes, ${arr.length} entries, superflexValues x${html.split('"superflexValues"').length - 1}; sample keys: ${Object.keys(arr[0] || {}).join(",")}; playersArray mentions: ${occ.join(" | ")}`);
-    }
+    if (!html) break;
+    const arr = parsePlayersArray(html);
+    if (!arr || !arr.length) { if (page === 0) console.log(`[ktc] ${route} page has no embedded player list`); break; }
     let added = 0;
     for (const p of arr) { const id = p.playerID ?? p.slug ?? p.playerName; if (!seen.has(id)) { seen.set(id, p); added++; } }
     if (!added) break;
     if (!FIX) await sleep(800);
   }
   return [...seen.values()];
+}
+
+async function fetchKTCPool(route) {
+  const page = `https://keeptradecut.com/${route}-rankings`, poolUrl = `${page}/player-pool`;
+  if (FIX) return (await fetchRaw(poolUrl, false)) || [];
+  let version = "", cookie = "";
+  try {
+    const res = await fetch(page, { headers: { "User-Agent": UA, Accept: "text/html" }, signal: AbortSignal.timeout(60000) });
+    const html = await res.text();
+    version = (html.match(/playersVersion\s*=\s*'([^']+)'/) || [])[1] || "";
+    // the affinity cookie routes the pool request to the server that rendered the page
+    cookie = (res.headers.getSetCookie?.() || []).map(c => c.split(";")[0]).join("; ");
+  } catch (e) { console.log(`[ktc] ${route} page fetch failed: ${e.message}`); }
+  const url = version ? `${poolUrl}?v=${encodeURIComponent(version)}&sr=2` : poolUrl;
+  let err;
+  for (let i = 0; i < 3; i++) {
+    try {
+      const res = await fetch(url, { headers: { "User-Agent": UA, Accept: "application/json", Referer: page, ...(cookie ? { Cookie: cookie } : {}) }, signal: AbortSignal.timeout(90000) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const list = Array.isArray(data) ? data : (data.players || data.pool || data.data || []);
+      console.log(`[ktc] ${route} player pool: ${list.length} entries (version ${version || "none"})${list[0] ? "; fields: " + Object.keys(list[0]).slice(0, 14).join(",") : ""}`);
+      return list;
+    } catch (e) { err = e; await sleep(2000 * (i + 1)); }
+  }
+  throw err;
 }
 export const sfValue = p => Number(p.superflexValues?.value ?? p.superflexValues?.overallValue ?? NaN);
