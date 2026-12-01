@@ -55,12 +55,12 @@ Settings in `config.json` → `research`:
 | Setting | Default | What it does |
 |---|---|---|
 | `enabled` | `true` | Turn the research step off without removing the key |
-| `everyNDays` | `1` | Research every night (`1`), or e.g. weekly (`7`) to cut cost |
+| `everyNDays` | `7` | Research weekly (`7`), or every night (`1`) |
 | `model` | `claude-opus-5-5` | Claude model used |
 | `effort` | `medium` | How hard it thinks (`low`, `medium`, `high`) |
 | `maxSearches` / `maxFetches` | `12` / `8` | Caps on web searches and page reads per night |
 
-**Cost:** research is billed to your Anthropic API account. The rough, unmeasured estimate is $0.40–$1.00 a night, or about $10–30 a month. Check the real number in the Anthropic Console after the first few nights. `everyNDays: 7` cuts it to a few dollars a month.
+**Cost:** research is billed to your Anthropic API account. The rough, unmeasured estimate is $0.40–$1.00 a night, or about $10–30 a month. Check the real number in the Anthropic Console after the first few nights. With the current weekly setting (`everyNDays: 7`), expect a few dollars a month.
 
 ## Hall of Fame across seasons
 
