@@ -54,7 +54,9 @@ try {
     // when KTC says which class a player is in, add highly valued players the board is missing
     const withYear = list.filter(x => Number.isFinite(x.year));
     if (withYear.length > list.length / 2) {
-      const have = byName(), floor = Math.min(...board.PROS.map(p => p[3] || 1e9), 4000);
+      const have = byName();
+      // only players KTC values like a top-40 prospect on this board, and at least 3,000
+      const vals = board.PROS.map(p => p[3] || 0).sort((a, b) => b - a), floor = Math.max(3000, vals[39] || 0);
       for (const x of withYear.filter(x => x.year === classYear && POS.includes(x.pos) && x.value >= floor && !have.has(norm(x.name)))) {
         board.PROS.push([x.name, x.pos, x.school, Math.round(x.value), null, null, "", `Added from KeepTradeCut's devy rankings on ${SHORT_DAY}; not yet ranked by the other boards.`, null, {}, 1]);
         changes.push(`added ${x.name} (KTC)`);
