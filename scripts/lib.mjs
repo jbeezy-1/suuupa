@@ -61,9 +61,11 @@ export async function fetchKTCPages(base) {
   const seen = new Map();
   for (let page = 0; page < 10; page++) {
     const html = await fetchRaw(`${base}${base.includes("?") ? "&" : "?"}page=${page}`, true);
-    if (!html) break;
-    const arr = parsePlayersArray(html);
-    if (!arr) break;
+    if (!html) { console.log(`[ktc] ${base} page ${page}: no response`); break; }
+    let arr = null;
+    try { arr = parsePlayersArray(html); } catch (e) { console.log(`[ktc] parse error: ${e.message}`); }
+    if (!arr) { console.log(`[ktc] page ${page}: ${html.length} bytes, no player list found. Start: ${html.slice(0, 300).replace(/\s+/g, " ")}`); break; }
+    if (page === 0) console.log(`[ktc] page 0: ${arr.length} entries; sample keys: ${Object.keys(arr[0] || {}).join(",")}`);
     let added = 0;
     for (const p of arr) { const id = p.playerID ?? p.slug ?? p.playerName; if (!seen.has(id)) { seen.set(id, p); added++; } }
     if (!added) break;
