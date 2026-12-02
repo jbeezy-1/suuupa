@@ -28,7 +28,7 @@
    "Drew Mestemaker",
    "QB",
    "Oklahoma State",
-   7419,
+   7420,
    2,
    3,
    "Stock up",
@@ -100,7 +100,7 @@
    "Nick Marsh",
    "WR",
    "Indiana",
-   5362,
+   5363,
    18,
    8,
    "",
@@ -118,7 +118,7 @@
    "KJ Duff",
    "WR",
    "Rutgers",
-   4270,
+   4277,
    20,
    7,
    "Injury",
@@ -244,7 +244,7 @@
    "Ryan Coleman-Williams",
    "WR",
    "Alabama",
-   3274,
+   3275,
    null,
    22,
    "Stock down",
@@ -262,7 +262,7 @@
    "Jackson Harris",
    "WR",
    "LSU",
-   3917,
+   3918,
    16,
    15,
    "Injury",
@@ -350,7 +350,7 @@
    "Arch Manning",
    "QB",
    "Texas",
-   4671,
+   4741,
    null,
    29,
    "Stock down",
@@ -383,7 +383,7 @@
    "Mark Fletcher Jr.",
    "RB",
    "Miami",
-   2961,
+   3028,
    null,
    19,
    "",
@@ -418,7 +418,7 @@
    "LJ Martin",
    "RB",
    "BYU",
-   2492,
+   2493,
    null,
    33,
    "",
@@ -454,7 +454,7 @@
    "Jayden Maiava",
    "QB",
    "USC",
-   2632,
+   2554,
    null,
    38,
    "Stock down",
@@ -471,7 +471,7 @@
    "LaNorris Sellers",
    "QB",
    "South Carolina",
-   2701,
+   2626,
    null,
    30,
    "",
@@ -488,7 +488,7 @@
    "Julian Sayin",
    "QB",
    "Ohio State",
-   2441,
+   2442,
    null,
    52,
    "Injury",
@@ -605,7 +605,7 @@
    "Luke Reynolds",
    "TE",
    "Virginia Tech",
-   2322,
+   2323,
    null,
    36,
    "Stock up",
@@ -638,7 +638,7 @@
    "Amare Thomas",
    "WR",
    "Houston",
-   1823,
+   1824,
    null,
    45,
    "",
@@ -702,7 +702,7 @@
    "Hollywood Smothers",
    "RB",
    "Texas",
-   2421,
+   2430,
    null,
    55,
    "Injury",
@@ -750,7 +750,7 @@
    "Isaiah Sategna III",
    "WR",
    "Oklahoma",
-   1707,
+   1630,
    null,
    27,
    "",
@@ -799,7 +799,7 @@
    "T.J. Moore",
    "WR",
    "Clemson",
-   2439,
+   2518,
    null,
    44,
    "",
@@ -814,7 +814,7 @@
    "Fluff Bothwell",
    "RB",
    "Mississippi State",
-   2224,
+   2225,
    null,
    61,
    "",
@@ -1016,7 +1016,7 @@
    "Brendan Sorsby",
    "QB",
    "Texas Tech",
-   979,
+   980,
    null,
    49,
    "Off-field",
@@ -1122,7 +1122,7 @@
    "Ian Strong",
    "WR",
    "Cal",
-   1642,
+   1568,
    null,
    null,
    "",
@@ -1132,6 +1132,19 @@
     "bbgg": 32
    },
    2
+  ],
+  [
+   "Jordan Marshall",
+   "RB",
+   "Michigan",
+   1950,
+   null,
+   null,
+   "",
+   "5'10\", 220. Compact, physical early-down runner who came back to Michigan for 2026. His efficiency has dropped sharply: 88 carries, 323 yds (3.7 ypc), 5 TD, with little receiving work (about 4-47) through 9 games. He played through a nagging lower-body injury in September. True junior, so a return to school in 2027 is possible.",
+   null,
+   {},
+   1
   ],
   [
    "Michael Hawkins Jr.",
@@ -1149,19 +1162,6 @@
    2
   ],
   [
-   "Jordan Marshall",
-   "RB",
-   "Michigan",
-   1949,
-   null,
-   null,
-   "",
-   "5'10\", 220. Compact, physical early-down runner who came back to Michigan for 2026. His efficiency has dropped sharply: 88 carries, 323 yds (3.7 ypc), 5 TD, with little receiving work (about 4-47) through 9 games. He played through a nagging lower-body injury in September. True junior, so a return to school in 2027 is possible.",
-   null,
-   {},
-   1
-  ],
-  [
    "Gunner Stockton",
    "QB",
    "Georgia",
@@ -1177,14 +1177,14 @@
    2
   ],
   [
-   "Jayce Brown",
-   "WR",
-   "LSU",
-   1929,
+   "Jordon Davison",
+   "RB",
+   "Oregon",
+   1925,
    null,
    null,
-   "",
-   "5'11\", 176-lb senior transfer from Kansas State (41 rec, 712 yds, 5 TD in 2025). He's a slippery, quick separator with downfield speed, but his thin frame invites durability questions. His LSU season has fizzled: 8 rec, 89 yds, 0 TD with 2 drops, and no logged catches since Oct 3. I couldn't confirm whether he's injured or just phased out.",
+   "Banged up",
+   "Oregon back who left the UCLA game on Oct 10 with an undisclosed injury.",
    null,
    {},
    1
@@ -1219,23 +1219,10 @@
    3
   ],
   [
-   "Jordon Davison",
-   "RB",
-   "Oregon",
-   1925,
-   null,
-   null,
-   "Banged up",
-   "Oregon back who left the UCLA game on Oct 10 with an undisclosed injury.",
-   null,
-   {},
-   1
-  ],
-  [
    "Mike Matthews",
    "WR",
    "Tennessee",
-   1659,
+   1660,
    null,
    56,
    "Injury",
@@ -1243,22 +1230,6 @@
    null,
    {},
    2
-  ],
-  [
-   "Quintrevion Wisner",
-   "RB",
-   "Florida State",
-   1391,
-   null,
-   null,
-   "Stock down",
-   "6'0\", about 200 lb all-purpose back (2023 HS class) who left Texas for Florida State in Jan 2026. His 2026 season was a letdown: across 8 logged games through Nov 7 he had 63 carries for 305 yards and 0 rush TD, plus 17 catches for 201 yards and 1 TD. He has had injuries in earlier years, and 2026 is his fourth college season, so expect him in the 2027 class.",
-   null,
-   {
-    "bbgg": 35,
-    "pfk": 49
-   },
-   3
   ],
   [
    "CJ Bailey",
@@ -1276,17 +1247,20 @@
    3
   ],
   [
-   "DJ Vonnahme",
-   "TE",
-   "Iowa",
-   1026,
+   "Quintrevion Wisner",
+   "RB",
+   "Florida State",
+   1389,
    null,
-   28,
-   "",
-   "6'4\", 241-lb in-state tight end. His 2025 breakout (29 rec, 434 yds, 3 TD) earned preseason All-America buzz. He's a fluid athlete who threatens the seam and is a willing blocker in Iowa's TE-friendly system. 2026 has been quiet: 16 rec, 175 yds, 0 TD, and he missed the Northern Iowa game. Listed as a redshirt sophomore in some sources; technically eligible, but a 2027 return looks more likely than declaring.",
    null,
-   {},
-   2
+   "Stock down",
+   "6'0\", about 200 lb all-purpose back (2023 HS class) who left Texas for Florida State in Jan 2026. His 2026 season was a letdown: across 8 logged games through Nov 7 he had 63 carries for 305 yards and 0 rush TD, plus 17 catches for 201 yards and 1 TD. He has had injuries in earlier years, and 2026 is his fourth college season, so expect him in the 2027 class.",
+   null,
+   {
+    "bbgg": 35,
+    "pfk": 49
+   },
+   3
   ],
   [
    "Eugene Wilson III",
@@ -1300,6 +1274,19 @@
    null,
    {},
    1
+  ],
+  [
+   "DJ Vonnahme",
+   "TE",
+   "Iowa",
+   1026,
+   null,
+   28,
+   "",
+   "6'4\", 241-lb in-state tight end. His 2025 breakout (29 rec, 434 yds, 3 TD) earned preseason All-America buzz. He's a fluid athlete who threatens the seam and is a willing blocker in Iowa's TE-friendly system. 2026 has been quiet: 16 rec, 175 yds, 0 TD, and he missed the Northern Iowa game. Listed as a redshirt sophomore in some sources; technically eligible, but a 2027 return looks more likely than declaring.",
+   null,
+   {},
+   2
   ],
   [
    "Josh Derry",
@@ -1375,6 +1362,19 @@
    1
   ],
   [
+   "Jayce Brown",
+   "WR",
+   "LSU",
+   1852,
+   null,
+   null,
+   "",
+   "5'11\", 176-lb senior transfer from Kansas State (41 rec, 712 yds, 5 TD in 2025). He's a slippery, quick separator with downfield speed, but his thin frame invites durability questions. His LSU season has fizzled: 8 rec, 89 yds, 0 TD with 2 drops, and no logged catches since Oct 3. I couldn't confirm whether he's injured or just phased out.",
+   null,
+   {},
+   1
+  ],
+  [
    "Keshaun Singleton",
    "WR",
    "Auburn",
@@ -1388,6 +1388,21 @@
     "clutch": 32
    },
    1
+  ],
+  [
+   "Cayden Lee",
+   "WR",
+   "Missouri",
+   1397,
+   null,
+   null,
+   "Stock up",
+   "5'11\", 180 lb senior route-runner (2023 HS class) who transferred from Ole Miss in Jan 2026. Through Nov 28 he had 80 catches for 1,070 yards and 5 TD in 12 games, a reliable chain-mover role. He is out of eligibility, so he is a 2027 entrant.",
+   null,
+   {
+    "clutch": 43
+   },
+   2
   ],
   [
    "Griffin Wilde",
@@ -1408,7 +1423,7 @@
    "Tre Richardson",
    "WR",
    "Louisville",
-   1814,
+   1815,
    null,
    null,
    "",
@@ -1446,36 +1461,6 @@
    2
   ],
   [
-   "Cayden Lee",
-   "WR",
-   "Missouri",
-   1397,
-   null,
-   null,
-   "Stock up",
-   "5'11\", 180 lb senior route-runner (2023 HS class) who transferred from Ole Miss in Jan 2026. Through Nov 28 he had 80 catches for 1,070 yards and 5 TD in 12 games, a reliable chain-mover role. He is out of eligibility, so he is a 2027 entrant.",
-   null,
-   {
-    "clutch": 43
-   },
-   2
-  ],
-  [
-   "Josh Hoover",
-   "QB",
-   "Indiana",
-   1455,
-   null,
-   null,
-   "",
-   "6'2\", 205-lb redshirt senior who transferred from TCU, where he threw for about 3,900 yards in 2025. He's a rhythm/timing passer with good anticipation, but only modest arm talent and rushing value. He was a high-volume gunslinger at TCU; Indiana has him far more efficient. 2026: 124/206 (60%), 1,860 yds, 19 TD, 2 INT in 9 games, plus 54 rush yds and 2 TD. Superflex depth only.",
-   null,
-   {
-    "bbgg": 48
-   },
-   2
-  ],
-  [
    "Isaiah Myers",
    "WR",
    "Missouri State",
@@ -1488,6 +1473,19 @@
    {
     "clutch": 38
    },
+   1
+  ],
+  [
+   "Caden Durham",
+   "RB",
+   "LSU",
+   1699,
+   null,
+   null,
+   "",
+   "5'9\", 204-lb junior. As a freshman he flashed as a quick, explosive one-cut back, but he has been nearly invisible in 2026: 12 car, 36 yds, 0 TD and no catches in 4 logged games, behind Harlem Berry. He briefly entered the portal in January before returning. Technically draft-eligible, but a 2027 return or transfer looks far more likely than declaring.",
+   null,
+   {},
    1
   ],
   [
@@ -1566,32 +1564,19 @@
    2
   ],
   [
-   "Caden Durham",
-   "RB",
-   "LSU",
-   1699,
+   "Josh Hoover",
+   "QB",
+   "Indiana",
+   1381,
    null,
    null,
    "",
-   "5'9\", 204-lb junior. As a freshman he flashed as a quick, explosive one-cut back, but he has been nearly invisible in 2026: 12 car, 36 yds, 0 TD and no catches in 4 logged games, behind Harlem Berry. He briefly entered the portal in January before returning. Technically draft-eligible, but a 2027 return or transfer looks far more likely than declaring.",
-   null,
-   {},
-   1
-  ],
-  [
-   "Benjamin Brahmer",
-   "TE",
-   "Penn State",
-   1321,
-   null,
-   62,
-   "",
-   "Very tall, polished tight end who catches well and blocks. Followed Matt Campbell from Iowa State to Penn State.",
+   "6'2\", 205-lb redshirt senior who transferred from TCU, where he threw for about 3,900 yards in 2025. He's a rhythm/timing passer with good anticipation, but only modest arm talent and rushing value. He was a high-volume gunslinger at TCU; Indiana has him far more efficient. 2026: 124/206 (60%), 1,860 yds, 19 TD, 2 INT in 9 games, plus 54 rush yds and 2 TD. Superflex depth only.",
    null,
    {
-    "pfk": 58
+    "bbgg": 48
    },
-   3
+   2
   ],
   [
    "Kam Davis",
@@ -1622,6 +1607,21 @@
     "ftp": 48
    },
    2
+  ],
+  [
+   "Benjamin Brahmer",
+   "TE",
+   "Penn State",
+   1247,
+   null,
+   62,
+   "",
+   "Very tall, polished tight end who catches well and blocks. Followed Matt Campbell from Iowa State to Penn State.",
+   null,
+   {
+    "pfk": 58
+   },
+   3
   ],
   [
    "Aidan Chiles",
@@ -1925,7 +1925,7 @@
    "Emmett Mosley V",
    "WR",
    "Texas",
-   1285,
+   1286,
    null,
    null,
    "",
@@ -2166,7 +2166,7 @@
    "Kamario Taylor",
    "QB",
    "MSST",
-   3778
+   3779
   ],
   [
    "Dakorien Moore",
@@ -2178,7 +2178,7 @@
    "Nate Sheppard",
    "RB",
    "DUKE",
-   3644
+   3645
   ],
   [
    "Caleb Hawkins",
