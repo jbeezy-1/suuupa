@@ -50,15 +50,6 @@ Every night:
 
 The nightly script can also do the research itself through the paid Claude API: set `research.enabled` to `true` in `config.json` and add an `ANTHROPIC_API_KEY` repository secret. It's off. Its other settings (`everyNDays`, `model`, `effort`, `maxSearches`, `maxFetches`) are in the same block, and each run costs roughly $0.40–$1.00 (unmeasured).
 
-## Win-now ↔ future slider
-
-The slider at the top of the tracker blends two values for every player, both in KTC's scale:
-
-- **Future** is the player's KTC dynasty value.
-- **Win now** ranks each position by points per game this season (players with 3+ games first), then gives each rank the KTC value of the player who holds that rank by dynasty value. Picks are worth nothing toward win-now.
-
-All the way left is plain KTC. The setting is remembered on each device and can be shared in a link (`&blend=60`). Value movers always uses plain KTC values.
-
 ## Hall of Fame across seasons
 
 The pages show the current season. When the league moves to 2027, the script follows the new league ID, but past seasons' games aren't merged into the Hall of Fame yet. That needs to be added before next season.

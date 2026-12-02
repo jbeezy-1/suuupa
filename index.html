@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SUUUPA Team Tracker</title>
 <meta name="description" content="SUUUPA dynasty league team tracker, updated nightly from Sleeper and KeepTradeCut.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Libre+Franklin:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/tracker.css">
 <style>
 .mast .top{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;font-size:13px}
@@ -17,13 +19,10 @@ nav a.navlink{flex:none;font:700 19px var(--display);color:var(--muted);padding:
 nav a.navlink:hover{color:var(--fg)}
 .loading{padding:40px 0;color:var(--muted)}
 </style>
-<link rel="stylesheet" href="assets/theme.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231d3557%22/%3E%3Ctext x=%2232%22 y=%2245%22 font-family=%22Arial Narrow,Arial,sans-serif%22 font-weight=%22800%22 font-size=%2234%22 text-anchor=%22middle%22 fill=%22%23e9b949%22%3ESU%3C/text%3E%3C/svg%3E">
-<meta name="theme-color" content="#1d3557">
 </head>
 <body>
 <header class="mast"><div class="in">
-  <div class="top"><span id="switch"></span><span class="blend" id="blend"></span><a class="hof" href="hall-of-fame.html" data-keep-team>Hall of Fame →</a></div>
+  <div class="top"><span id="switch"></span><a class="hof" href="hall-of-fame.html" data-keep-team>Hall of Fame →</a></div>
   <div><div class="lg" id="lg">SUUUPA</div><h1 id="tname">Team tracker</h1></div>
   <div class="score" id="meta"></div>
   <div class="asof" id="asof"></div>

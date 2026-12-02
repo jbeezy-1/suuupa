@@ -116,16 +116,11 @@ async function main() {
 
   // matchups
   const maxWeek = complete ? lastWeek : Math.min(liveWeek, lastWeek);
-  const MU = {}, PROD = {}; // PROD: sid -> [games with points, total points]
+  const MU = {};
   for (let w = 1; w <= maxWeek; w++) {
     const rows = (await sl(`/league/${LID}/matchups/${w}`)) || [];
     const kept = rows.filter(r => r.matchup_id != null).map(r => [r.roster_id, r.matchup_id, Math.round((r.points || 0) * 100) / 100, r.starters || [], (r.starters_points || []).map(x => Math.round(x * 100) / 100)]);
     if (kept.length) MU[w] = kept;
-    // season production for the win-now blend: every rostered player's points, not just starters
-    if (w < liveWeek && w < playoffStart) for (const r of rows) {
-      const pts = r.players_points || Object.fromEntries((r.starters || []).map((sid, i) => [sid, (r.starters_points || [])[i] || 0]));
-      for (const [sid, v] of Object.entries(pts)) if (v) { const x = (PROD[sid] ??= [0, 0]); x[0]++; x[1] = Math.round((x[1] + v) * 100) / 100; }
-    }
   }
   const weeks = Object.keys(MU).map(Number).sort((a, b) => a - b);
   const finalWeeks = weeks.filter(w => w < liveWeek);
@@ -345,7 +340,7 @@ async function main() {
 
   const out = {
     meta,
-    tracker: { SLOTS, REC, LEAGUE, TRADED, PICKV, SEASONS, MU, NAMES, PROD },
+    tracker: { SLOTS, REC, LEAGUE, TRADED, PICKV, SEASONS, MU, NAMES },
     hof: { P, D, TX, G, PG, SP, GR: { TR, DV, ktcAsOf: ktc.asOf, ktcTop: ktc.top || 9999, method: "ktc-raw-2022" } },
   };
 

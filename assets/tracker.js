@@ -7,21 +7,7 @@ try {
 } catch (e) { showError(e); throw e; }
 const M = DATA.meta, T = DATA.tracker;
 const ME = resolveTeam(M);
-// win-now blend: 0 = pure KTC dynasty value, 100 = pure current production (in KTC units)
-const BLEND_KEY = "suuupa-blend";
-let BLEND = (() => { const q = new URLSearchParams(location.search).get("blend"); let v = q ?? (() => { try { return localStorage.getItem(BLEND_KEY); } catch { return null; } })();
-  v = Math.round(Number(v)); return Number.isFinite(v) ? Math.min(100, Math.max(0, v)) : 0; })();
 if (ME !== null) render();
-
-// Re-render everything after the blend changes: fresh section and tab elements drop the old listeners.
-function rerender() {
-  const y = scrollY;
-  document.querySelectorAll(".wrap > section, nav.tabs button[data-tab], .tip").forEach(el => {
-    if (el.classList.contains("tip")) { el.remove(); return; }
-    const c = el.cloneNode(el.tagName === "BUTTON"); if (el.tagName === "SECTION") c.hidden = el.hidden; el.replaceWith(c);
-  });
-  render(); scrollTo(0, y);
-}
 
 function render() {
 const SNAP = { asOf: M.asOf, week: M.liveWeek, me: ME };
@@ -29,7 +15,7 @@ const TEAMS = Object.fromEntries(Object.entries(M.teams).map(([r, [t]]) => [r, t
 const RIDS = Object.keys(TEAMS).map(Number);
 const NT = RIDS.length;
 const ABBR = M.abbr;
-const { SLOTS, REC, LEAGUE, TRADED, PICKV, SEASONS, MU, NAMES } = T, PROD = T.PROD || {};
+const { SLOTS, REC, LEAGUE, TRADED, PICKV, SEASONS, MU, NAMES } = T;
 const S0 = SEASONS[0], TIER = ["Early", "Mid", "Late"];
 const PO = M.playoffTeams || 6;
 
@@ -57,28 +43,14 @@ const maxPfRank = [...REC].sort((a, b) => b[5] - a[5]).findIndex(r => r[0] === M
 const me = REC.find(r => r[0] === ME);
 
 // assets
-const W = PROD_OK_PRE() ? BLEND / 100 : 0;
-function PROD_OK_PRE() { return Object.keys(PROD).length > 0 && Object.keys(MU).filter(w => +w < (M.liveWeek || 99)).length >= 4; }
 const own = {}; SEASONS.forEach(s => [1, 2, 3, 4].forEach(r => RIDS.forEach(t => own[`${s}-${r}-${t}`] = t)));
 TRADED.forEach(([s, r, o, n]) => { const k = `${s}-${r}-${o}`; if (k in own) own[k] = n; });
 const PICKS = Object.entries(own).map(([k, owner]) => {
   const [s, r, o] = k.split("-"); const ti = s === S0 ? tierNext(+o) : 1;
-  const dyn = PICKV[s][+r - 1][ti];
-  return { kind: "pick", id: "k" + k, team: owner, season: s, round: +r, orig: +o, tier: ti, dyn, now: 0, v: dyn * (1 - W),
+  return { kind: "pick", id: "k" + k, team: owner, season: s, round: +r, orig: +o, tier: ti, v: PICKV[s][+r - 1][ti],
     label: s === S0 ? `${s} ${TIER[ti]} ${ord(+r)}` : `${s} ${ord(+r)}`, via: +o !== owner ? TEAMS[+o] : null };
 });
-const PLAYERS = LEAGUE.map((p, i) => ({ kind: "player", id: "p" + i, team: p[0], n: p[1], pos: p[2], nfl: p[3], age: p[4], dyn: p[5], v: p[5], slot: p[6], si: p[7], unr: !!p[8], sid: p[9], inj: p[10],
-  gp: (PROD[p[9]] || [0])[0], pts: (PROD[p[9]] || [0, 0])[1] }));
-// "Now" value: rank each position by points per game (3+ games first), then give each rank the KTC value of the
-// player holding that rank by dynasty value, so production is priced in KTC's own scale.
-const PROD_OK = PROD_OK_PRE();
-for (const pos of ["QB", "RB", "WR", "TE"]) {
-  const group = PLAYERS.filter(p => p.pos === pos);
-  const curve = group.map(p => p.dyn).sort((a, b) => b - a);
-  const order = [...group].sort((a, b) => ((b.gp >= 3) - (a.gp >= 3)) || (b.gp >= 3 ? b.pts / b.gp - a.pts / a.gp : b.dyn - a.dyn));
-  order.forEach((p, i) => { p.now = curve[i]; p.ppg = p.gp ? p.pts / p.gp : 0; });
-}
-PLAYERS.forEach(p => { p.now ??= p.dyn; p.v = p.dyn * (1 - W) + p.now * W; });
+const PLAYERS = LEAGUE.map((p, i) => ({ kind: "player", id: "p" + i, team: p[0], n: p[1], pos: p[2], nfl: p[3], age: p[4], v: p[5], slot: p[6], si: p[7], unr: !!p[8], sid: p[9], inj: p[10] }));
 const teamVal = t => {
   const pl = PLAYERS.filter(p => p.team === t), pk = PICKS.filter(p => p.team === t);
   return { t, players: pl.reduce((a, p) => a + p.v, 0), start: pl.filter(p => p.slot === "start").reduce((a, p) => a + p.v, 0), picks: pk.reduce((a, p) => a + p.v, 0),
@@ -92,24 +64,12 @@ const rTotal = rankBy("total"), rStart = rankBy("start"), rPicks = rankBy("picks
 {
   const my1 = PICKS.filter(p => p.team === ME && p.season === S0 && p.round === 1).map(p => projSlot(p.orig)).sort((a, b) => a - b);
   $("#meta").innerHTML = `<div class="rec"><b>${me[1]}–${me[2]}</b><span>Record</span></div><div><b>${ord(standRank[ME])}</b><span>of ${NT}</span></div><div><b>${me[5].toFixed(0)}</b><span>Max PF, ${ord(maxPfRank)}</span></div><div><b>${my1.map(s => slotLbl(1, s)).join(" ") || "–"}</b><span>Projected ${S0} first${my1.length === 1 ? "" : "s"}</span></div>`;
-  $("#asof").textContent = `${M.complete ? `${M.season} season complete` : M.preseason ? `${M.season} preseason` : `Week ${M.liveWeek}`} · updated nightly at 11:59 PM CT, last pull ${M.stamp} · values from KeepTradeCut superflex${M.ktcAsOf ? ", " + M.ktcAsOf : ""}${W ? ` · blended ${BLEND}% toward win-now` : ""}`;
-  const sl = $("#blend");
-  if (sl) {
-    sl.innerHTML = `<span>Future</span><input type="range" min="0" max="100" step="10" value="${PROD_OK ? BLEND : 0}" ${PROD_OK ? "" : "disabled"} aria-label="Value blend: future to win now" aria-valuetext="${BLEND}% win now"><span>Win now</span><output>${PROD_OK ? (BLEND ? BLEND + "%" : "KTC") : "–"}</output>`;
-    sl.title = PROD_OK ? "0 = KTC dynasty values. Toward Win now, each player's value mixes in what his points per game this season are worth at his position; picks count only toward the future." : "Available once a few weeks of games are final.";
-    const input = sl.querySelector("input"), out = sl.querySelector("output");
-    input.addEventListener("input", () => { out.textContent = input.value === "0" ? "KTC" : input.value + "%"; });
-    input.addEventListener("change", () => {
-      BLEND = +input.value; try { localStorage.setItem(BLEND_KEY, String(BLEND)); } catch { /* private mode */ }
-      const u = new URL(location.href); BLEND ? u.searchParams.set("blend", BLEND) : u.searchParams.delete("blend"); history.replaceState(null, "", u);
-      rerender();
-    });
-  }
+  $("#asof").textContent = `${M.complete ? `${M.season} season complete` : M.preseason ? `${M.season} preseason` : `Week ${M.liveWeek}`} · updated nightly at 11:59 PM CT, last pull ${M.stamp} · values from KeepTradeCut superflex${M.ktcAsOf ? ", " + M.ktcAsOf : ""}`;
 }
 
 // ---------- My team ----------
 const INJTAG = s => !s ? "" : `<span class="tag ${["IR", "Out", "PUP", "Sus", "NA"].includes(s) ? "bad" : "warn"}">${esc(s)}</span>`;
-const pRow = (p, slotLabel) => `<div class="row"><div class="slot">${slotLabel || p.pos}</div><div class="name"><span class="pos">${p.pos}</span>${esc(p.n)}${INJTAG(p.inj)}${p.unr ? `<span class="tag mut">unranked</span>` : ""}<div class="sub">${esc(p.nfl)} · age ${p.age || "–"}${p.gp ? ` · ${p.ppg.toFixed(1)} ppg` : ""}${W ? ` · KTC ${p.unr ? "&lt;350" : fmt(p.dyn)}, now ${fmt(p.now)}` : ""}</div></div><div class="val">${p.unr && !W ? "&lt;350" : fmt(p.v)}</div></div>`;
+const pRow = (p, slotLabel) => `<div class="row"><div class="slot">${slotLabel || p.pos}</div><div class="name"><span class="pos">${p.pos}</span>${esc(p.n)}${INJTAG(p.inj)}${p.unr ? `<span class="tag mut">unranked</span>` : ""}<div class="sub">${esc(p.nfl)} · age ${p.age || "–"}</div></div><div class="val">${p.unr ? "&lt;350" : fmt(p.v)}</div></div>`;
 function rosterGroups(t) {
   const pl = PLAYERS.filter(p => p.team === t);
   const st = pl.filter(p => p.slot === "start").sort((a, b) => a.si - b.si);
@@ -168,7 +128,7 @@ ${picksGroup(ME)}
 let viewTeam = ME;
 function renderValues() {
   const s = [...TV].sort((a, b) => b.total - a.total), max = s[0].total;
-  $("#values").innerHTML = `<div><h2>Power rankings by value</h2><p class="note">Players plus picks${W ? `, blended ${BLEND}% toward win-now` : ", valued by KTC"}. Tap a team to see its roster.</p></div>
+  $("#values").innerHTML = `<div><h2>Power rankings by value</h2><p class="note">Every team's players plus picks, valued by KTC. Tap a team to see its roster.</p></div>
   <div class="tbl"><table><thead><tr><th>#</th><th>Team</th><th class="n">Total</th><th></th><th class="n">Lineup</th><th class="n">QBs</th><th class="n">Picks</th><th class="n">Age</th></tr></thead><tbody>
   ${s.map((x, i) => `<tr class="${x.t === ME ? "me" : ""}" data-team="${x.t}" style="cursor:pointer"><td>${i + 1}</td><td>${esc(TEAMS[x.t])}</td><td class="n">${fmt(x.total)}</td><td><div class="bar"><i style="width:${(x.total / max * 100).toFixed(0)}%"></i></div></td><td class="n">${fmt(x.start)}</td><td class="n">${fmt(x.qb)}</td><td class="n">${fmt(x.picks)}</td><td class="n">${x.age.toFixed(1)}</td></tr>`).join("")}
   </tbody></table></div>
@@ -301,7 +261,7 @@ let shortlist = new Set(); try { shortlist = new Set(JSON.parse(localStorage.get
 let rookPos = "ALL";
 function renderRook() {
   if (!PROSPECTS || String(PROSPECTS.draftClass) !== S0) {
-    $("#rook").innerHTML = `<div><h2>Your ${S0} rookie picks</h2></div><div class="pk">${MYROOK.map(k => `<div class="stat"><div class="v">${slotLbl(k.round, k.slot)}</div><div class="k">${k.via ? "via " + esc(k.via) : "Own pick"} · KTC ${fmt(k.dyn)}</div></div>`).join("") || '<p class="note">No picks in this draft.</p>'}</div><p class="note">The ${S0} prospect board hasn't been added yet.</p>`;
+    $("#rook").innerHTML = `<div><h2>Your ${S0} rookie picks</h2></div><div class="pk">${MYROOK.map(k => `<div class="stat"><div class="v">${slotLbl(k.round, k.slot)}</div><div class="k">${k.via ? "via " + esc(k.via) : "Own pick"} · KTC ${fmt(k.v)}</div></div>`).join("") || '<p class="note">No picks in this draft.</p>'}</div><p class="note">The ${S0} prospect board hasn't been added yet.</p>`;
     return;
   }
   const researched = PROSPECTS.researchedAt ? new Date(PROSPECTS.researchedAt + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : PROSPECTS.asOf;
@@ -317,7 +277,7 @@ function renderRook() {
   const summary = MYROOK.length ? `You hold ${MYROOK.length} pick${MYROOK.length === 1 ? "" : "s"} in the ${S0} draft${firsts.length ? `, including ${firsts.length === 1 ? "a first" : firsts.length + " firsts"} (${firsts.map(k => `${slotLbl(1, k.slot)}${k.via ? " via " + esc(k.via) : ""}`).join(", ")})` : ", but no first-rounder"}.` : `You don't hold any ${S0} picks right now.`;
   $("#rook").innerHTML = `
   <div><h2>Your ${S0} rookie picks</h2><p class="note">Projected with the league's rule: teams that miss the playoffs pick 1–${NT - PO} by lowest Max PF, then playoff teams ${NT - PO + 1}–${NT} by record. Based on current standings and Max PF, so slots will move.</p></div>
-  <div class="pk">${MYROOK.map(k => { const b = board[k.overall - 1]; return `<div class="stat"><div class="v">${slotLbl(k.round, k.slot)}</div><div class="k">${k.via ? "via " + esc(k.via) : "Own pick"} · KTC ${fmt(k.dyn)}</div><div class="sub">${b ? "Board range: " + esc(b.n) : "Past the top of this board"}</div></div>`; }).join("") || '<p class="note">No picks in this draft.</p>'}</div>
+  <div class="pk">${MYROOK.map(k => { const b = board[k.overall - 1]; return `<div class="stat"><div class="v">${slotLbl(k.round, k.slot)}</div><div class="k">${k.via ? "via " + esc(k.via) : "Own pick"} · KTC ${fmt(k.v)}</div><div class="sub">${b ? "Board range: " + esc(b.n) : "Past the top of this board"}</div></div>`; }).join("") || '<p class="note">No picks in this draft.</p>'}</div>
   <div class="flags">
     <div class="flag info"><strong>${MYROOK.length ? "Your draft capital" : "No picks yet"}</strong><span>${summary}</span></div>
     <div class="flag"><strong>Underclassmen can return to school</strong><span>Prospects tagged "may return" are draft-eligible but haven't committed. Final early-entry decisions come in January, so this board will shrink.</span></div>

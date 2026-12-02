@@ -1,3 +1,21 @@
+/* VOICE work: a front office's weekly sheet, read on a phone between games
+   IDEA the Monday sports section: turf-green masthead, box-score agate tables, heavy rules, no cards
+   PICTURE the masthead scoreline: record in huge numerals beside standing, points and next year's firsts
+   COLOUR white paper, near-black ink, turf green leads, scoreboard red for losses and injuries, amber for picks
+   TYPE Big Shoulders Display (stadium lettering) + Libre Franklin (newsprint text)
+   LAYOUT laptop: green band with name left, scoreline right, sticky section index under it; phone: name, scoreline, index stacked */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0d110e);--surface:light-dark(#ffffff,#131814);--tint:light-dark(#f2f4f1,#18201a);
+  --fg:light-dark(#121512,#eef1ec);--muted:light-dark(#545c55,#9ba59c);--line:light-dark(#d5dad4,#2a332c);
+  --accent:light-dark(#0a6634,#45c07c);--accent-soft:light-dark(#e1efe5,#15301f);--turf:#0a5c2f;--turf-ink:#ffffff;
+  --gold:light-dark(#8a5a00,#f0b54a);--gold-soft:light-dark(#fbeed2,#3a2d12);
+  --warn:light-dark(#9a5200,#f0a94a);--warn-soft:light-dark(#fbecd6,#3a2a12);
+  --bad:light-dark(#c8102e,#ff6b78);--bad-soft:light-dark(#fbe3e6,#3d1a1e);--ok:var(--accent);
+  --ca:light-dark(#0a6634,#45c07c);--cb:light-dark(#c8102e,#ff6b78);--heat:10,102,52;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Libre Franklin",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--heat:69,192,124}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--heat:69,192,124}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.5 var(--body);overflow-x:clip}
