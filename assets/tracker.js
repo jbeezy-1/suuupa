@@ -39,7 +39,7 @@ const DRAFTORDER = (() => { const po = stand.slice(0, PO).map(r => r[0]); const 
 const projSlot = t => DRAFTORDER.indexOf(t) + 1;
 const third = Math.ceil(NT / 3);
 const tierNext = t => { const s = projSlot(t); return s <= third ? 0 : s <= 2 * third ? 1 : 2; };
-const pfRank = [...REC].sort((a, b) => b[3] - a[3]).findIndex(r => r[0] === ME) + 1;
+const maxPfRank = [...REC].sort((a, b) => b[5] - a[5]).findIndex(r => r[0] === ME) + 1;
 const me = REC.find(r => r[0] === ME);
 
 // assets
@@ -63,7 +63,7 @@ const rTotal = rankBy("total"), rStart = rankBy("start"), rPicks = rankBy("picks
 // masthead
 {
   const my1 = PICKS.filter(p => p.team === ME && p.season === S0 && p.round === 1).map(p => projSlot(p.orig)).sort((a, b) => a - b);
-  $("#meta").innerHTML = `<div class="rec"><b>${me[1]}–${me[2]}</b><span>Record</span></div><div><b>${ord(standRank[ME])}</b><span>of ${NT}</span></div><div><b>${me[3].toFixed(0)}</b><span>Points for, ${ord(pfRank)}</span></div><div><b>${my1.map(s => slotLbl(1, s)).join(" ") || "–"}</b><span>Projected ${S0} first${my1.length === 1 ? "" : "s"}</span></div>`;
+  $("#meta").innerHTML = `<div class="rec"><b>${me[1]}–${me[2]}</b><span>Record</span></div><div><b>${ord(standRank[ME])}</b><span>of ${NT}</span></div><div><b>${me[5].toFixed(0)}</b><span>Max PF, ${ord(maxPfRank)}</span></div><div><b>${my1.map(s => slotLbl(1, s)).join(" ") || "–"}</b><span>Projected ${S0} first${my1.length === 1 ? "" : "s"}</span></div>`;
   $("#asof").textContent = `${M.complete ? `${M.season} season complete` : M.preseason ? `${M.season} preseason` : `Week ${M.liveWeek}`} · updated nightly at 11:59 PM CT, last pull ${M.stamp} · values from KeepTradeCut superflex${M.ktcAsOf ? ", " + M.ktcAsOf : ""}`;
 }
 
