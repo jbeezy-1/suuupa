@@ -21,7 +21,16 @@ const stampLabel = ctFmt(now, { weekday: "short", month: "short", day: "numeric"
 // ---------- names ----------
 const ord = n => { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
 const TIER = ["Early", "Mid", "Late"];
-const ADJ = v => 9999 * Math.pow(Math.max(0, v) / 9999, 1.2);
+// KeepTradeCut's trade "raw adjustment" (reverse-engineered from KTC's client code, Javelin Fantasy Football, Sept 2022):
+// p = asset value, t = best value in the trade, v = best value overall. A trade is even when each side's raw totals match.
+const RAW = (p, t, v) => p <= 0 ? 0 : p * (0.1 + 0.04 * Math.pow(p / v, 8) + 0.11 * Math.pow(p / t, 1.3) + 0.22 * Math.pow(p / (v + 2000), 1.28));
+// the value of the one extra player whose raw adjustment would close a gap (KTC finds it by trial and error too)
+function evenUpValue(gap, t, v) {
+  if (gap <= 0) return 0;
+  let lo = 0, hi = Math.max(v, t) * 1.5;
+  for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; RAW(m, Math.max(t, m), v) < gap ? lo = m : hi = m; }
+  return (lo + hi) / 2;
+}
 
 function makeAbbr(teams) {
   const used = new Set(), out = {};
@@ -179,7 +188,7 @@ async function main() {
     const picks = { ...prevKTC.picks, ...pickValuesFrom(ktcList) };
     // only trust the scrape if it matched a healthy share of rostered players
     if (Object.keys(vals).length > relevant.size * 0.4) {
-      ktc = { asOf: dayLabel, players: vals, picks };
+      ktc = { asOf: dayLabel, players: vals, picks, top: Math.round(Math.max(...ktcList.filter(k => k.pos !== "RDP").map(k => k.value))) };
       ktcFresh = true;
     } else log(`KTC matched only ${Object.keys(vals).length} players; keeping previous values`);
   }
@@ -287,14 +296,18 @@ async function main() {
     }
     for (const [from, to, amt] of t.fb) (got[to] ??= []).push({ k: "faab", l: `$${amt} FAAB`, v: 0, u: false, f: from });
     const all = Object.values(got).flat();
+    const v = ktc.top || 9999, tBest = Math.max(1, ...all.map(x => x.v));
+    const raw = x => RAW(x.v, tBest, v);
     const sides = Object.entries(got).map(([r, items]) => {
       r = Number(r);
-      const inRaw = items.reduce((a, x) => a + x.v, 0), inAdj = items.reduce((a, x) => a + ADJ(x.v), 0);
       const out = all.filter(x => x.f === r);
-      const outRaw = out.reduce((a, x) => a + x.v, 0), outAdj = out.reduce((a, x) => a + ADJ(x.v), 0);
-      const net = inAdj - outAdj, base = Math.max(inAdj, outAdj) || 1;
-      return { r, got: items, inRaw: Math.round(inRaw), outRaw: Math.round(outRaw), inAdj: Math.round(inAdj), outAdj: Math.round(outAdj),
-        net: Math.round(net), pct: Math.round(net / base * 1000) / 10, pts: Math.round(items.reduce((a, x) => a + (x.pts || 0), 0) * 100) / 100 };
+      const inVal = items.reduce((a, x) => a + x.v, 0), outVal = out.reduce((a, x) => a + x.v, 0);
+      const inAdj = items.reduce((a, x) => a + raw(x), 0), outAdj = out.reduce((a, x) => a + raw(x), 0);
+      const gap = inAdj - outAdj, base = Math.max(inAdj, outAdj) || 1;
+      // net in plain KTC value: the player the losing side of this exchange would have to add to even it
+      const net = Math.sign(gap) * evenUpValue(Math.abs(gap), tBest, v);
+      return { r, got: items, inRaw: Math.round(inVal), outRaw: Math.round(outVal), inAdj: Math.round(inAdj), outAdj: Math.round(outAdj),
+        net: Math.round(net), pct: Math.round(gap / base * 1000) / 10, pts: Math.round(items.reduce((a, x) => a + (x.pts || 0), 0) * 100) / 100 };
     });
     return { id: t.id, ts: t.ts, w: t.w, sides };
   });
@@ -328,7 +341,7 @@ async function main() {
   const out = {
     meta,
     tracker: { SLOTS, REC, LEAGUE, TRADED, PICKV, SEASONS, MU, NAMES },
-    hof: { P, D, TX, G, PG, SP, GR: { TR, DV, ktcAsOf: ktc.asOf } },
+    hof: { P, D, TX, G, PG, SP, GR: { TR, DV, ktcAsOf: ktc.asOf, ktcTop: ktc.top || 9999, method: "ktc-raw-2022" } },
   };
 
   // ---------- history ----------

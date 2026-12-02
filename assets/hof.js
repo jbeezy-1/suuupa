@@ -295,7 +295,6 @@ $("#draft").addEventListener("change",e=>{if(e.target.id==="dteam"){DR.team=+e.t
 // ---------- report cards ----------
 const GR=DATA.GR,RC={view:"trades",team:0,sel:null};
 const fmt=n=>Math.round(n).toLocaleString("en-US");
-const ADJ=v=>9999*Math.pow(v/9999,1.2);
 const gradeOf=p=>p>=15?"A":p>=5?"B":p>-5?"C":p>-15?"D":"F";
 const badge=g=>`<span class="gr gr-${g}">${g}</span>`;
 const sgn=n=>(n>0?"+":n<0?"−":"")+fmt(Math.abs(n));
@@ -306,31 +305,31 @@ const assetLi=a=>{
 };
 function tradeCard(t){
   const top=[...t.sides].sort((a,b)=>b.net-a.net)[0];
-  const verdict=Math.abs(top.pct)<5?"Even trade on today's values":`${TN(top.r)} won by ${fmt(top.net)} (${f1(top.pct)}%)`;
+  const verdict=Math.abs(top.pct)<5?"Even trade on today's values":`${TN(top.r)} won: the other side would need to add a player worth ${fmt(top.net)}`;
   const odd=t.sides.flatMap(s=>s.got.filter(a=>a.by&&a.by!==s.r).map(a=>`Sleeper's draft log shows ${TN(a.by)} making the ${esc(a.l.replace(/ \(.*/,""))} pick, so this part may have been reversed.`));
   return `<article class="tc ${t.sides.some(s=>s.r===M.me)?"mine":""}">
     <header><span>${day(t.ts)} · week ${t.w}</span><b>${verdict}</b></header>
     <div class="tsides">${t.sides.map(s=>`<div class="tside">
       <div class="th">${badge(gradeOf(s.pct))}<span class="tt">${TN(s.r)}</span></div>
       <div class="rcv">Received</div><ul>${s.got.map(assetLi).join("")||"<li class='ap'>Nothing</li>"}</ul>
-      <div class="tsum"><span>In ${fmt(s.inAdj)}</span><span>Out ${fmt(s.outAdj)}</span><b class="${s.net>0?"W":s.net<0?"L":""}">${sgn(s.net)}</b></div>
+      <div class="tsum" title="KTC trade score in ${fmt(s.inAdj)}, out ${fmt(s.outAdj)} (${s.pct>0?"+":""}${f1(s.pct)}%)"><span>In ${fmt(s.inRaw)}</span><span>Out ${fmt(s.outRaw)}</span><b class="${s.net>0?"W":s.net<0?"L":""}">${sgn(s.net)}</b></div>
     </div>`).join("")}</div>
     ${odd.length?`<p class="note" style="padding:0 12px 10px">${odd.join(" ")}</p>`:""}
   </article>`;
 }
 function renderTradesRC(){
   const T={};RIDS.forEach(r=>T[r]={r,n:0,in:0,out:0,net:0,w:0,l:0});
-  GR.TR.forEach(t=>t.sides.forEach(s=>{const x=T[s.r];x.n++;x.in+=s.inAdj;x.out+=s.outAdj;x.net+=s.net;if(s.pct>=5)x.w++;else if(s.pct<=-5)x.l++}));
+  GR.TR.forEach(t=>t.sides.forEach(s=>{const x=T[s.r];x.n++;x.in+=s.inRaw;x.out+=s.outRaw;x.net+=s.net;if(s.pct>=5)x.w++;else if(s.pct<=-5)x.l++}));
   const rows=Object.values(T).filter(x=>x.n).sort((a,b)=>b.net-a.net);
   const list=GR.TR.filter(t=>!RC.team||t.sides.some(s=>s.r===RC.team)).slice().reverse();
   return `
-  <div><h2>Trade report cards</h2><p class="note">Every trade, re-graded on current KTC superflex values. Each side's total uses a stud adjustment (each asset counts as 9,999 × (value ÷ 9,999)<sup>1.2</sup>), so one star counts for more than a pile of depth. Grades: A won by 15%+, B by 5–15%, C within 5%, D lost by 5–15%, F lost by more. Picks that haven't been used are valued at today's KTC pick prices (2027 by projected slot); 2026 picks are valued as the player taken with them.</p></div>
+  <div><h2>Trade report cards</h2><p class="note">Every trade, re-graded on current KTC superflex values. They're judged the way KTC's trade calculator judges them: every asset gets a hidden "raw adjustment" that grows much faster than its value (a 5,000 player counts about a quarter as much as a 9,999 player), so a star beats a pile of depth. The side with the bigger total wins, and Net is the value of the one extra player the other side would have to add to even it, which is what KTC shows as "add a player worth ___". Grades use the gap between the two totals: A won by 15%+, B by 5–15%, C within 5%, D lost by 5–15%, F lost by more. In and Out are plain KTC values. Picks that haven't been used are valued at today's KTC pick prices (2027 by projected slot); 2026 picks are valued as the player taken with them.</p></div>
   <div class="tbl"><table><thead><tr><th>Team</th><th class="n">Trades</th><th class="n">Won</th><th class="n">Lost</th><th class="n">Value in</th><th class="n">Value out</th><th class="n">Net</th></tr></thead><tbody>
   ${rows.map(x=>`<tr class="${x.r===M.me?"me":""}"><td>${TN(x.r)}</td><td class="n">${x.n}</td><td class="n">${x.w}</td><td class="n">${x.l}</td><td class="n">${fmt(x.in)}</td><td class="n">${fmt(x.out)}</td><td class="n ${x.net>0?"W":x.net<0?"L":""}">${sgn(x.net)}</td></tr>`).join("")}
   </tbody></table></div>
   <div class="ctrls"><select id="rcteam" aria-label="Show trades for">${[`<option value="0">All teams' trades</option>`,...RIDS.map(r=>`<option value="${r}" ${r===RC.team?"selected":""}>${TN(r)}</option>`)].join("")}</select><span class="note">${list.length} trade${list.length===1?"":"s"}, newest first</span></div>
   <div class="tcs">${list.map(tradeCard).join("")||'<p class="note">No trades for this team yet.</p>'}</div>
-  <p class="note">"Pts since" is what a player has scored in the new team's starting lineup since the trade. Values move with the market, so these grades will change as players rise and fall. KTC as of ${esc(GR.ktcAsOf)}.</p>`;
+  <p class="note">"Pts since" is what a player has scored in the new team's starting lineup since the trade. Values move with the market, so these grades will change as players rise and fall. KTC as of ${esc(GR.ktcAsOf)}. The scoring formula is <a href="https://www.javelinfantasyfootball.com/2022/09/30/how-the-ktc-adjustment/" target="_blank" rel="noopener">Javelin Fantasy Football's reverse-engineering of KTC's calculator</a> (Sept 2022); KTC may have tuned it since.</p>`;
 }
 // ---- draft ----
 function draftRows(){return D.map((d,i)=>{const [v,u,exp,vr]=GR.DV[i];return{i,d,v,u,exp,vr,diff:v-exp,pos:d[6]}})}
