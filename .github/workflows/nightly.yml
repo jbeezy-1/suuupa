@@ -94,6 +94,10 @@ jobs:
       - name: Leave build tools out of the published site
         run: rm -rf node_modules
 
+      - name: Make browsers load the new scripts after each deploy
+        if: steps.deploy.outputs.go == 'true'
+        run: node scripts/stamp-assets.mjs "${GITHUB_SHA}"
+
       - uses: actions/configure-pages@v5
         if: steps.deploy.outputs.go == 'true'
 
