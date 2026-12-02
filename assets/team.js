@@ -78,3 +78,18 @@ const css = `
 .teamsel select{font:600 14px inherit;font-family:inherit;max-width:min(320px,70vw);padding:5px 8px;border-radius:0;width:auto}
 `;
 const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+
+// Long explanatory notes fold away behind a small "How this works" toggle, so the numbers lead.
+function foldNotes(root) {
+  root.querySelectorAll?.("p.note").forEach(p => {
+    if (p.closest("details.how") || p.textContent.trim().length < 200) return;
+    const d = document.createElement("details");
+    d.className = "how";
+    const isSources = /^\s*(Original board )?Sources/i.test(p.textContent) || /^\s*Recent nightly research sources/i.test(p.textContent);
+    d.innerHTML = `<summary>${isSources ? "Sources" : "How this works"}</summary>`;
+    p.replaceWith(d); d.appendChild(p);
+  });
+}
+new MutationObserver(list => { for (const m of list) m.addedNodes.forEach(n => n.nodeType === 1 && foldNotes(n.parentElement || n)); })
+  .observe(document.documentElement, { childList: true, subtree: true });
+document.addEventListener("DOMContentLoaded", () => foldNotes(document));

@@ -1,34 +1,3 @@
-/* Layout: navy trophy-case banner, sticky tab rail, one column of "cases" (plaques, record boards, ledgers) on a cool slate ground */
-:root{
-  --bg:#eef0f4; --surface:#ffffff; --sunk:#f5f6f9; --ink:#141a26; --muted:#596173; --line:#d5d9e2;
-  --brass:#956610; --brass-soft:#f4e8cd; --brass-line:#d9bf86;
-  --navy:#1b2847; --navy-2:#24345b; --navy-fg:#f3ecda; --navy-mut:#b6bfd6;
-  --win:#2d7648; --win-soft:#dcefe2; --loss:#ad3f38; --loss-soft:#f6dfdc;
-  --qb:#c2453c; --rb:#1f8a7a; --wr:#2f64b8; --te:#c27c12;
-  --qb-s:#f7e0de; --rb-s:#d9f0ec; --wr-s:#dee7f7; --te-s:#f7ead2;
-  --m-qb:#c2453c; --m-rb:#008f78; --m-wr:#2f64b8; --m-te:#c27c12;
-  --display:"Graduate","Rockwell","Georgia",serif;
-  --body:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",monospace;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0d121c; --surface:#151c2a; --sunk:#111725; --ink:#e8ebf2; --muted:#98a1b5; --line:#263044;
-  --brass:#e3b55b; --brass-soft:#3a2f17; --brass-line:#6b5524;
-  --navy:#0a1020; --navy-2:#15203a; --navy-fg:#f3ecda; --navy-mut:#9aa6c4;
-  --win:#6dc792; --win-soft:#173325; --loss:#ef8279; --loss-soft:#3a1c1a;
-  --qb:#ef8279; --rb:#5fcdb9; --wr:#7ea8ee; --te:#e8b45a;
-  --qb-s:#3a1f1d; --rb-s:#153430; --wr-s:#1a2945; --te-s:#3a2d14;
-  --m-qb:#d85a50; --m-rb:#1f9e88; --m-wr:#5682dd; --m-te:#bd851c;
-  color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0d121c; --surface:#151c2a; --sunk:#111725; --ink:#e8ebf2; --muted:#98a1b5; --line:#263044;
-  --brass:#e3b55b; --brass-soft:#3a2f17; --brass-line:#6b5524;
-  --navy:#0a1020; --navy-2:#15203a; --navy-fg:#f3ecda; --navy-mut:#9aa6c4;
-  --win:#6dc792; --win-soft:#173325; --loss:#ef8279; --loss-soft:#3a1c1a;
-  --qb:#ef8279; --rb:#5fcdb9; --wr:#7ea8ee; --te:#e8b45a;
-  --qb-s:#3a1f1d; --rb-s:#153430; --wr-s:#1a2945; --te-s:#3a2d14;
-  --m-qb:#d85a50; --m-rb:#1f9e88; --m-wr:#5682dd; --m-te:#bd851c;
-  color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--body);padding-inline:16px;padding-block:0 48px}
