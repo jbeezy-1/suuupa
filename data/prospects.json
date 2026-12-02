@@ -46,7 +46,7 @@
    "Charlie Becker",
    "WR",
    "Indiana",
-   7010,
+   7052,
    6,
    2,
    "Stock up",
@@ -64,7 +64,7 @@
    "Darian Mensah",
    "QB",
    "Miami",
-   5851,
+   5823,
    9,
    5,
    "Stock up",
@@ -100,7 +100,7 @@
    "Nick Marsh",
    "WR",
    "Indiana",
-   5422,
+   5362,
    18,
    8,
    "",
@@ -118,7 +118,7 @@
    "KJ Duff",
    "WR",
    "Rutgers",
-   4172,
+   4270,
    20,
    7,
    "Injury",
@@ -136,7 +136,7 @@
    "CJ Carr",
    "QB",
    "Notre Dame",
-   5364,
+   5381,
    4,
    20,
    "Stock up",
@@ -208,7 +208,7 @@
    "Trey'Dez Green",
    "TE",
    "LSU",
-   3664,
+   3665,
    null,
    13,
    "Stock up",
@@ -350,7 +350,7 @@
    "Arch Manning",
    "QB",
    "Texas",
-   4741,
+   4671,
    null,
    29,
    "Stock down",
@@ -400,7 +400,7 @@
    "Ryan Wingo",
    "WR",
    "Texas",
-   2721,
+   2797,
    null,
    23,
    "",
@@ -555,7 +555,7 @@
    "Justice Haynes",
    "RB",
    "Georgia Tech",
-   2878,
+   2799,
    null,
    58,
    "Stock up",
@@ -1106,23 +1106,10 @@
    1
   ],
   [
-   "Jordan Marshall",
-   "RB",
-   "Michigan",
-   2024,
-   null,
-   null,
-   "",
-   "5'10\", 220. Compact, physical early-down runner who came back to Michigan for 2026. His efficiency has dropped sharply: 88 carries, 323 yds (3.7 ypc), 5 TD, with little receiving work (about 4-47) through 9 games. He played through a nagging lower-body injury in September. True junior, so a return to school in 2027 is possible.",
-   null,
-   {},
-   1
-  ],
-  [
    "Turbo Richard",
    "RB",
    "Indiana",
-   2001,
+   2077,
    null,
    null,
    "",
@@ -1160,6 +1147,19 @@
     "ftp": 32
    },
    2
+  ],
+  [
+   "Jordan Marshall",
+   "RB",
+   "Michigan",
+   1949,
+   null,
+   null,
+   "",
+   "5'10\", 220. Compact, physical early-down runner who came back to Michigan for 2026. His efficiency has dropped sharply: 88 carries, 323 yds (3.7 ypc), 5 TD, with little receiving work (about 4-47) through 9 games. He played through a nagging lower-body injury in September. True junior, so a return to school in 2027 is possible.",
+   null,
+   {},
+   1
   ],
   [
    "Gunner Stockton",
@@ -1449,7 +1449,7 @@
    "Cayden Lee",
    "WR",
    "Missouri",
-   1398,
+   1397,
    null,
    null,
    "Stock up",
@@ -2166,7 +2166,7 @@
    "Kamario Taylor",
    "QB",
    "MSST",
-   3859
+   3778
   ],
   [
    "Dakorien Moore",
@@ -2178,13 +2178,13 @@
    "Nate Sheppard",
    "RB",
    "DUKE",
-   3565
+   3644
   ],
   [
    "Caleb Hawkins",
    "RB",
    "OKST",
-   2687
+   2689
   ],
   [
    "Jaron-Keawe Sagapolutele",
