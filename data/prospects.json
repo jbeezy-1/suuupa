@@ -1,5 +1,5 @@
 {
- "asOf": "Dec 21, 2026",
+ "asOf": "Dec 22, 2026",
  "draftClass": 2027,
  "watchClass": 2028,
  "boardNote": "A consensus of seven superflex rookie sources. Each player's spot is the average of his ranks; being left off a board that goes deep enough to have ranked him counts against him, and players in Mel Kiper's top 25 get a small bump. FantasyTrade.pro orders by projected pick value, so it runs QB-heavy. Only draft-eligible players are listed; younger devy players are in the watch list below.",
@@ -10,7 +10,7 @@
    "Jeremiah Smith",
    "WR",
    "Ohio State",
-   9999,
+   9940,
    1,
    1,
    "Stock up",
@@ -28,7 +28,7 @@
    "Drew Mestemaker",
    "QB",
    "Oklahoma State",
-   7886,
+   7918,
    2,
    3,
    "Stock up",
@@ -46,7 +46,7 @@
    "Charlie Becker",
    "WR",
    "Indiana",
-   7252,
+   7353,
    6,
    2,
    "Stock up",
@@ -64,7 +64,7 @@
    "Darian Mensah",
    "QB",
    "Miami",
-   5083,
+   5157,
    9,
    5,
    "Stock up",
@@ -82,7 +82,7 @@
    "Jadan Baugh",
    "RB",
    "Florida",
-   6960,
+   6830,
    null,
    4,
    "",
@@ -100,7 +100,7 @@
    "Nick Marsh",
    "WR",
    "Indiana",
-   5425,
+   5426,
    18,
    8,
    "",
@@ -118,7 +118,7 @@
    "KJ Duff",
    "WR",
    "Rutgers",
-   4314,
+   4265,
    20,
    7,
    "Injury",
@@ -136,7 +136,7 @@
    "CJ Carr",
    "QB",
    "Notre Dame",
-   5514,
+   5444,
    4,
    20,
    "Stock up",
@@ -154,7 +154,7 @@
    "Cam Coleman",
    "WR",
    "Texas",
-   4368,
+   4296,
    null,
    6,
    "Stock down",
@@ -172,7 +172,7 @@
    "Kewan Lacy",
    "RB",
    "Ole Miss",
-   4304,
+   4321,
    null,
    9,
    "Injury",
@@ -190,7 +190,7 @@
    "Trey'Dez Green",
    "TE",
    "LSU",
-   3923,
+   3782,
    null,
    13,
    "Stock up",
@@ -208,7 +208,7 @@
    "Dante Moore",
    "QB",
    "Oregon",
-   3501,
+   3506,
    null,
    10,
    "Injury",
@@ -226,7 +226,7 @@
    "Jackson Harris",
    "WR",
    "LSU",
-   4376,
+   4367,
    16,
    15,
    "Injury",
@@ -261,7 +261,7 @@
    "Ahmad Hardy",
    "RB",
    "Missouri",
-   3362,
+   3359,
    null,
    18,
    "Banged up",
@@ -279,7 +279,7 @@
    "Reed Harris",
    "WR",
    "Arizona State",
-   4080,
+   4172,
    21,
    14,
    "Stock up",
@@ -296,7 +296,7 @@
    "Nate Frazier",
    "RB",
    "Georgia",
-   3346,
+   3278,
    null,
    42,
    "Banged up",
@@ -314,7 +314,7 @@
    "Jamari Johnson",
    "TE",
    "Oregon",
-   3324,
+   3240,
    22,
    12,
    "",
@@ -332,7 +332,7 @@
    "Isaac Brown",
    "RB",
    "Louisville",
-   2969,
+   2991,
    null,
    26,
    "Injury",
@@ -350,7 +350,7 @@
    "Arch Manning",
    "QB",
    "Texas",
-   4007,
+   3994,
    null,
    29,
    "Stock down",
@@ -367,7 +367,7 @@
    "Trinidad Chambliss",
    "QB",
    "Ole Miss",
-   3187,
+   3124,
    null,
    11,
    "",
@@ -418,7 +418,7 @@
    "LJ Martin",
    "RB",
    "BYU",
-   2456,
+   2529,
    null,
    33,
    "",
@@ -436,7 +436,7 @@
    "LaNorris Sellers",
    "QB",
    "South Carolina",
-   3126,
+   3212,
    null,
    30,
    "",
@@ -453,7 +453,7 @@
    "Bryant Wesco Jr.",
    "WR",
    "Clemson",
-   2564,
+   2639,
    null,
    31,
    "",
@@ -468,10 +468,26 @@
    7
   ],
   [
+   "Wyatt Young",
+   "WR",
+   "Oklahoma State",
+   2477,
+   null,
+   34,
+   "",
+   "6'0\", 199-lb junior who followed his coaching staff from North Texas, where he was a 2025 All-American (70 rec, 1,264 yds, 10 TD). He's a smooth vertical separator with strong YAC and big-play ability. The jump to the Big 12 hasn't slowed him: 46 rec, 763 yds, 8 TD (16.6 avg) in 9 games, including 192 yds at WVU and 121 yds vs Oregon. Third year out of high school, so eligible. Update Dec 1: Nov 28 vs Kansas: 7 catches, 129 yds, 1 TD in a 49-47 2OT win.",
+   22,
+   {
+    "clutch": 12,
+    "pfk": 17
+   },
+   5
+  ],
+  [
    "Julian Sayin",
    "QB",
    "Ohio State",
-   2499,
+   2422,
    null,
    52,
    "Injury",
@@ -481,22 +497,6 @@
     "bbgg": 13,
     "pfk": 29,
     "ftp": 20
-   },
-   5
-  ],
-  [
-   "Wyatt Young",
-   "WR",
-   "Oklahoma State",
-   2400,
-   null,
-   34,
-   "",
-   "6'0\", 199-lb junior who followed his coaching staff from North Texas, where he was a 2025 All-American (70 rec, 1,264 yds, 10 TD). He's a smooth vertical separator with strong YAC and big-play ability. The jump to the Big 12 hasn't slowed him: 46 rec, 763 yds, 8 TD (16.6 avg) in 9 games, including 192 yds at WVU and 121 yds vs Oregon. Third year out of high school, so eligible. Update Dec 1: Nov 28 vs Kansas: 7 catches, 129 yds, 1 TD in a 49-47 2OT win.",
-   22,
-   {
-    "clutch": 12,
-    "pfk": 17
    },
    5
   ],
@@ -521,7 +521,7 @@
    "Deuce Alexander",
    "WR",
    "Ole Miss",
-   2726,
+   2644,
    null,
    16,
    "",
@@ -537,7 +537,7 @@
    "Mario Craver",
    "WR",
    "Texas A&M",
-   2201,
+   2280,
    null,
    35,
    "Stock down",
@@ -554,7 +554,7 @@
    "Luke Reynolds",
    "TE",
    "Virginia Tech",
-   3061,
+   3004,
    null,
    36,
    "Stock up",
@@ -571,7 +571,7 @@
    "DeSean Bishop",
    "RB",
    "Tennessee",
-   2629,
+   2627,
    null,
    50,
    "Banged up",
@@ -588,7 +588,7 @@
    "Duce Robinson",
    "WR",
    "Florida State",
-   2475,
+   2403,
    null,
    17,
    "Injury",
@@ -600,6 +600,22 @@
     "pfk": 47
    },
    5
+  ],
+  [
+   "Amare Thomas",
+   "WR",
+   "Houston",
+   2204,
+   null,
+   45,
+   "",
+   "ESPN (Nov 1) riser: scouts now reportedly view him as a top-100 prospect.",
+   null,
+   {
+    "clutch": 20,
+    "pfk": 22
+   },
+   4
   ],
   [
    "Dylan Riley",
@@ -618,26 +634,10 @@
    3
   ],
   [
-   "Amare Thomas",
-   "WR",
-   "Houston",
-   2138,
-   null,
-   45,
-   "",
-   "ESPN (Nov 1) riser: scouts now reportedly view him as a top-100 prospect.",
-   null,
-   {
-    "clutch": 20,
-    "pfk": 22
-   },
-   4
-  ],
-  [
    "Austin Simmons",
    "QB",
    "Missouri",
-   4195,
+   4270,
    null,
    25,
    "May return",
@@ -652,7 +652,7 @@
    "Justice Haynes",
    "RB",
    "Georgia Tech",
-   2045,
+   2119,
    null,
    58,
    "Stock up",
@@ -684,7 +684,7 @@
    "Raleek Brown",
    "RB",
    "Texas",
-   1963,
+   1889,
    null,
    40,
    "Stock up",
@@ -695,6 +695,23 @@
     "ftp": 30
    },
    4
+  ],
+  [
+   "Terrance Carter Jr.",
+   "TE",
+   "Texas Tech",
+   1963,
+   null,
+   41,
+   "",
+   "Led all returning TEs in receiving yards and forced the most missed tackles at the position.",
+   null,
+   {
+    "bbgg": 44,
+    "clutch": 46,
+    "pfk": 28
+   },
+   5
   ],
   [
    "Jahiem White",
@@ -714,43 +731,10 @@
    5
   ],
   [
-   "Terrance Carter Jr.",
-   "TE",
-   "Texas Tech",
-   1887,
-   null,
-   41,
-   "",
-   "Led all returning TEs in receiving yards and forced the most missed tackles at the position.",
-   null,
-   {
-    "bbgg": 44,
-    "clutch": 46,
-    "pfk": 28
-   },
-   5
-  ],
-  [
-   "Hollywood Smothers",
-   "RB",
-   "Texas",
-   2194,
-   null,
-   55,
-   "Injury",
-   "5'11\", 195-lb NC State transfer (1st-team All-ACC in 2025 at 5.9 ypc). He's a slashing, elusive back with burst and receiving chops, but he's lightly built for a big workload. The move to Texas went poorly: 69 car, 283 yds (4.1), 2 TD plus 10 rec, 79 yds, 1 TD in 6 games. A knee injury vs Mississippi State (Oct 31) reportedly ended his season. Eligible, but returning in 2027 now looks likely. Update Nov 5: Out for the season with a torn MCL, per 247Sports and Texas reports, and Sarkisian confirmed after the Missouri game that he is done for the year. He finishes 2026 with 283 rushing yards and 2 TDs as Texas's No. 2 back behind Raleek Brown.",
-   null,
-   {
-    "bbgg": 21,
-    "pfk": 48
-   },
-   4
-  ],
-  [
    "Wayshawn Parker",
    "RB",
    "Utah",
-   3050,
+   3054,
    null,
    null,
    "",
@@ -760,6 +744,22 @@
     "clutch": 18,
     "pfk": 54,
     "ftp": 55
+   },
+   4
+  ],
+  [
+   "Hollywood Smothers",
+   "RB",
+   "Texas",
+   2200,
+   null,
+   55,
+   "Injury",
+   "5'11\", 195-lb NC State transfer (1st-team All-ACC in 2025 at 5.9 ypc). He's a slashing, elusive back with burst and receiving chops, but he's lightly built for a big workload. The move to Texas went poorly: 69 car, 283 yds (4.1), 2 TD plus 10 rec, 79 yds, 1 TD in 6 games. A knee injury vs Mississippi State (Oct 31) reportedly ended his season. Eligible, but returning in 2027 now looks likely. Update Nov 5: Out for the season with a torn MCL, per 247Sports and Texas reports, and Sarkisian confirmed after the Missouri game that he is done for the year. He finishes 2026 with 283 rushing yards and 2 TDs as Texas's No. 2 back behind Raleek Brown.",
+   null,
+   {
+    "bbgg": 21,
+    "pfk": 48
    },
    4
   ],
@@ -783,7 +783,7 @@
    "Carlos Hernandez",
    "WR",
    "Wake Forest",
-   1849,
+   1928,
    null,
    null,
    "Stock up",
@@ -799,7 +799,7 @@
    "Fluff Bothwell",
    "RB",
    "Mississippi State",
-   2392,
+   2393,
    null,
    61,
    "",
@@ -812,7 +812,7 @@
    "Isaiah Sategna III",
    "WR",
    "Oklahoma",
-   1419,
+   1420,
    null,
    27,
    "",
@@ -841,17 +841,20 @@
    4
   ],
   [
-   "Wayne Knight",
+   "Antwan Raymond",
    "RB",
-   "UCLA",
-   2496,
+   "Rutgers",
+   1563,
    null,
-   47,
-   "",
-   "5'7\", 193-lb grad transfer from James Madison. He's a low-center-of-gravity, elusive scatback with quick feet who contributes in the passing game. His size will push him to a committee or change-of-pace role in the NFL. 2026: 128 car, 789 yds, 13 TD plus 155 rec yds and 2 TD for a winning UCLA team, with several 100-yd games. Fantasy appeal is TD- and PPR-driven.",
+   32,
+   "Stock down",
+   "5'11\", 205-lb junior from Montreal who broke out in 2025 (1,241 yds, 13 TD). He's a compact, efficient one-cut runner who also contributes as a receiver. Average size and long speed limit his ceiling. 2026: 149 car, 789 yds, 6 TD plus 181 rec yds and 1 TD. Negative game scripts on a struggling Rutgers team have capped his volume lately. Third year out of high school, so he's draft-eligible but could stay. Update Dec 1: Nov 28 vs Michigan State: held to 12 yds on 9 carries despite entering as the Big Ten's leading rusher. Rutgers lost 25-21.",
    null,
-   {},
-   2
+   {
+    "pfk": 53,
+    "ftp": 52
+   },
+   4
   ],
   [
    "Collin Dixon",
@@ -870,26 +873,23 @@
    3
   ],
   [
-   "Antwan Raymond",
+   "Wayne Knight",
    "RB",
-   "Rutgers",
-   1563,
+   "UCLA",
+   2341,
    null,
-   32,
-   "Stock down",
-   "5'11\", 205-lb junior from Montreal who broke out in 2025 (1,241 yds, 13 TD). He's a compact, efficient one-cut runner who also contributes as a receiver. Average size and long speed limit his ceiling. 2026: 149 car, 789 yds, 6 TD plus 181 rec yds and 1 TD. Negative game scripts on a struggling Rutgers team have capped his volume lately. Third year out of high school, so he's draft-eligible but could stay. Update Dec 1: Nov 28 vs Michigan State: held to 12 yds on 9 carries despite entering as the Big Ten's leading rusher. Rutgers lost 25-21.",
+   47,
+   "",
+   "5'7\", 193-lb grad transfer from James Madison. He's a low-center-of-gravity, elusive scatback with quick feet who contributes in the passing game. His size will push him to a committee or change-of-pace role in the NFL. 2026: 128 car, 789 yds, 13 TD plus 155 rec yds and 2 TD for a winning UCLA team, with several 100-yd games. Fantasy appeal is TD- and PPR-driven.",
    null,
-   {
-    "pfk": 53,
-    "ftp": 52
-   },
-   4
+   {},
+   2
   ],
   [
    "T.J. Moore",
    "WR",
    "Clemson",
-   1949,
+   1950,
    null,
    44,
    "",
@@ -938,7 +938,7 @@
    "CJ Baxter",
    "RB",
    "Kentucky",
-   2148,
+   2149,
    null,
    65,
    "",
@@ -946,21 +946,6 @@
    null,
    {
     "bbgg": 33
-   },
-   3
-  ],
-  [
-   "Cooper Barkate",
-   "WR",
-   "Miami",
-   1976,
-   null,
-   63,
-   "Stock up",
-   "Experienced receiver with nearly 3,000 career yards who plays slot and outside. Update Nov 8: Had 92 yards and 2 TDs at Notre Dame while Malachi Toney was out. Reid has a Round 3 grade on him and says he is trending up. Update Nov 17: The Duke transfer had his first 100-yard game for Miami (8 catches, 134 yards) vs Duke on Nov 14 with Toney out. Reid has him in Round 3 and trending up.",
-   null,
-   {
-    "clutch": 34
    },
    3
   ],
@@ -979,6 +964,21 @@
     "ftp": 41
    },
    4
+  ],
+  [
+   "Cooper Barkate",
+   "WR",
+   "Miami",
+   1902,
+   null,
+   63,
+   "Stock up",
+   "Experienced receiver with nearly 3,000 career yards who plays slot and outside. Update Nov 8: Had 92 yards and 2 TDs at Notre Dame while Malachi Toney was out. Reid has a Round 3 grade on him and says he is trending up. Update Nov 17: The Duke transfer had his first 100-yard game for Miami (8 catches, 134 yards) vs Duke on Nov 14 with Toney out. Reid has him in Round 3 and trending up.",
+   null,
+   {
+    "clutch": 34
+   },
+   3
   ],
   [
    "Eric Singleton Jr.",
@@ -1058,6 +1058,21 @@
    3
   ],
   [
+   "Michael Hawkins Jr.",
+   "QB",
+   "West Virginia",
+   1561,
+   null,
+   null,
+   "",
+   "Jr at West Virginia (high school class of 2024). Draft-eligible in 2027 and valued by KTC's devy market, but not on the Draft Sharks or Dynasty Nerds boards yet.",
+   null,
+   {
+    "ftp": 32
+   },
+   2
+  ],
+  [
    "Umari Hatcher",
    "WR",
    "Syracuse",
@@ -1073,34 +1088,30 @@
    1
   ],
   [
-   "Anthony Evans III",
+   "Mike Matthews",
    "WR",
-   "Mississippi State",
-   1931,
+   "Tennessee",
+   1891,
    null,
+   56,
+   "Injury",
+   "6'1\", 200. Former blue-chip recruit who is having his best season as Tennessee's top vertical threat. Through 9 games: 37 catches, 566 yds (15.3 avg), 4 TD. He offers speed and big-play ability; his route nuance and consistency are still developing. True junior who could declare or return. Update Nov 19: He hurt his right knee in the second quarter of the Nov 14 win at Texas A&M, left on crutches, and is expected to miss the rest of 2026. Per VolQuest, surgery and a long rehab lie ahead, with roughly 10 months as the best case. He leads Tennessee with 608 yards and 4 TDs. He had been expected to declare, but a return to college for 2027 now looks nearly certain. Update Dec 1: Remains out for the season with a knee injury. He missed Tennessee's Nov 28 win at Vanderbilt.",
    null,
-   "",
-   "Sr at Mississippi State (high school class of 2023). Draft-eligible in 2027 and valued by KTC's devy market, but not on the Draft Sharks or Dynasty Nerds boards yet.",
-   null,
-   {
-    "clutch": 45
-   },
+   {},
    2
   ],
   [
-   "Michael Hawkins Jr.",
-   "QB",
-   "West Virginia",
-   1560,
+   "Eugene Wilson III",
+   "WR",
+   "LSU",
+   1957,
    null,
    null,
    "",
-   "Jr at West Virginia (high school class of 2024). Draft-eligible in 2027 and valued by KTC's devy market, but not on the Draft Sharks or Dynasty Nerds boards yet.",
+   "5'11\", 184-lb redshirt junior who came over from Florida after injury-plagued years there. He's a twitchy slot receiver with gadget/jet-sweep usage and run-after-catch skill, but durability and a lack of size are concerns. LSU role has been inconsistent: roughly 30 rec, 345 yds, 1 TD per Rotowire. Has eligibility left, so returning in 2027 is plausible.",
    null,
-   {
-    "ftp": 32
-   },
-   2
+   {},
+   1
   ],
   [
    "DJ Lagway",
@@ -1119,6 +1130,19 @@
    3
   ],
   [
+   "Waymond Jordan",
+   "RB",
+   "USC",
+   1655,
+   null,
+   48,
+   "",
+   "5'10\", 210. Former Hutchinson CC transfer who came back to USC for his senior season. He is a patient, slashing runner in a committee backfield. Through 8 games: 75 carries, 335 yds (4.5), 3 TD, plus 7-51 receiving. The modest volume and limited receiving role make him a late-round dynasty pick at best.",
+   null,
+   {},
+   2
+  ],
+  [
    "DJ Vonnahme",
    "TE",
    "Iowa",
@@ -1132,29 +1156,18 @@
    2
   ],
   [
-   "Mike Matthews",
+   "Anthony Evans III",
    "WR",
-   "Tennessee",
-   1818,
+   "Mississippi State",
+   1855,
    null,
-   56,
-   "Injury",
-   "6'1\", 200. Former blue-chip recruit who is having his best season as Tennessee's top vertical threat. Through 9 games: 37 catches, 566 yds (15.3 avg), 4 TD. He offers speed and big-play ability; his route nuance and consistency are still developing. True junior who could declare or return. Update Nov 19: He hurt his right knee in the second quarter of the Nov 14 win at Texas A&M, left on crutches, and is expected to miss the rest of 2026. Per VolQuest, surgery and a long rehab lie ahead, with roughly 10 months as the best case. He leads Tennessee with 608 yards and 4 TDs. He had been expected to declare, but a return to college for 2027 now looks nearly certain. Update Dec 1: Remains out for the season with a knee injury. He missed Tennessee's Nov 28 win at Vanderbilt.",
    null,
-   {},
-   2
-  ],
-  [
-   "Waymond Jordan",
-   "RB",
-   "USC",
-   1581,
-   null,
-   48,
    "",
-   "5'10\", 210. Former Hutchinson CC transfer who came back to USC for his senior season. He is a patient, slashing runner in a committee backfield. Through 8 games: 75 carries, 335 yds (4.5), 3 TD, plus 7-51 receiving. The modest volume and limited receiving role make him a late-round dynasty pick at best.",
+   "Sr at Mississippi State (high school class of 2023). Draft-eligible in 2027 and valued by KTC's devy market, but not on the Draft Sharks or Dynasty Nerds boards yet.",
    null,
-   {},
+   {
+    "clutch": 45
+   },
    2
   ],
   [
@@ -1174,34 +1187,6 @@
    3
   ],
   [
-   "Evan Stewart",
-   "WR",
-   "Oregon",
-   1935,
-   null,
-   null,
-   "",
-   "RS Sr at Oregon (high school class of 2022). Draft-eligible in 2027 and valued by KTC's devy market, but not on the Draft Sharks or Dynasty Nerds boards yet.",
-   null,
-   {},
-   1
-  ],
-  [
-   "Darius Taylor",
-   "RB",
-   "Minnesota",
-   1780,
-   null,
-   null,
-   "",
-   "Sr at Minnesota (high school class of 2023). Draft-eligible in 2027 and valued by KTC's devy market, but not on the Draft Sharks or Dynasty Nerds boards yet.",
-   null,
-   {
-    "bbgg": 46
-   },
-   2
-  ],
-  [
    "Cameron Dickey",
    "RB",
    "Texas Tech",
@@ -1212,6 +1197,21 @@
    "Compact 5'10\", 215-lb junior and a downhill gap runner who keeps his feet through contact. PFF data flags him as weaker in wide-zone schemes and only functional as a receiver. Coming off a big 2025, he's split work in a deep Tech backfield. He suffered a high ankle sprain Oct 3 and returned Oct 31 in a small role. 2026: 70 car, 284 yds (4.1), 4 TD, 5 rec for 45 yds.",
    null,
    {},
+   2
+  ],
+  [
+   "Darius Taylor",
+   "RB",
+   "Minnesota",
+   1781,
+   null,
+   null,
+   "",
+   "Sr at Minnesota (high school class of 2023). Draft-eligible in 2027 and valued by KTC's devy market, but not on the Draft Sharks or Dynasty Nerds boards yet.",
+   null,
+   {
+    "bbgg": 46
+   },
    2
   ],
   [
@@ -1246,25 +1246,10 @@
    2
   ],
   [
-   "CJ Bailey",
-   "QB",
-   "NC State",
-   1336,
-   null,
-   64,
-   "",
-   "Tall (listed 6'6\", 218) pocket passer with a live arm who stayed at NC State. He has produced steadily: through 9 games, 171/268 (63.8%), 2,078 yds, 13 TD, 4 INT. He adds little on the ground (65 carries, 172 yds, 2 TD). Ball security has been an issue at times. True junior, and a return in 2027 is a real possibility.",
-   null,
-   {
-    "ftp": 42
-   },
-   3
-  ],
-  [
    "Gunner Stockton",
    "QB",
    "Georgia",
-   1621,
+   1622,
    null,
    null,
    "",
@@ -1336,19 +1321,6 @@
    1
   ],
   [
-   "Eugene Wilson III",
-   "WR",
-   "LSU",
-   1880,
-   null,
-   null,
-   "",
-   "5'11\", 184-lb redshirt junior who came over from Florida after injury-plagued years there. He's a twitchy slot receiver with gadget/jet-sweep usage and run-after-catch skill, but durability and a lack of size are concerns. LSU role has been inconsistent: roughly 30 rec, 345 yds, 1 TD per Rotowire. Has eligibility left, so returning in 2027 is plausible.",
-   null,
-   {},
-   1
-  ],
-  [
    "Chase Sowell",
    "WR",
    "Penn State",
@@ -1377,6 +1349,49 @@
    1
   ],
   [
+   "CJ Bailey",
+   "QB",
+   "NC State",
+   1261,
+   null,
+   64,
+   "",
+   "Tall (listed 6'6\", 218) pocket passer with a live arm who stayed at NC State. He has produced steadily: through 9 games, 171/268 (63.8%), 2,078 yds, 13 TD, 4 INT. He adds little on the ground (65 carries, 172 yds, 2 TD). Ball security has been an issue at times. True junior, and a return in 2027 is a real possibility.",
+   null,
+   {
+    "ftp": 42
+   },
+   3
+  ],
+  [
+   "Evan Stewart",
+   "WR",
+   "Oregon",
+   1785,
+   null,
+   null,
+   "",
+   "RS Sr at Oregon (high school class of 2022). Draft-eligible in 2027 and valued by KTC's devy market, but not on the Draft Sharks or Dynasty Nerds boards yet.",
+   null,
+   {},
+   1
+  ],
+  [
+   "Griffin Wilde",
+   "WR",
+   "Northwestern",
+   1201,
+   null,
+   null,
+   "",
+   "6'2\", about 200 lb senior and team captain who came from FCS South Dakota State (1,147 yards in 2024). He was on the 2026 Biletnikoff watch list and is a dependable outside target, but his numbers fell after the QB injury. I could not confirm his full 2026 totals (49-yard TD vs Minnesota on Nov 21). He is out of eligibility.",
+   null,
+   {
+    "pfk": 30
+   },
+   2
+  ],
+  [
    "Keshaun Singleton",
    "WR",
    "Auburn",
@@ -1392,25 +1407,23 @@
    1
   ],
   [
-   "Griffin Wilde",
+   "Tre Richardson",
    "WR",
-   "Northwestern",
-   1200,
+   "Louisville",
+   1746,
    null,
    null,
    "",
-   "6'2\", about 200 lb senior and team captain who came from FCS South Dakota State (1,147 yards in 2024). He was on the 2026 Biletnikoff watch list and is a dependable outside target, but his numbers fell after the QB injury. I could not confirm his full 2026 totals (49-yard TD vs Minnesota on Nov 21). He is out of eligibility.",
+   "Sr at Louisville. Draft-eligible in 2027 and valued by KTC's devy market, but not on the Draft Sharks or Dynasty Nerds boards yet.",
    null,
-   {
-    "pfk": 30
-   },
-   2
+   {},
+   1
   ],
   [
    "Jordan Marshall",
    "RB",
    "Michigan",
-   1731,
+   1732,
    null,
    null,
    "",
@@ -1418,21 +1431,6 @@
    null,
    {},
    1
-  ],
-  [
-   "Chris Marshall",
-   "WR",
-   "Arkansas",
-   null,
-   null,
-   57,
-   "",
-   "6-3, 213-lb former five-star (Texas A&M) who passed through Ole Miss, Kilgore College and Boise State before Arkansas. Big-bodied outside target with build-up speed. 2026: 43-633-2. In his last season of eligibility, so no return risk; the recruiting pedigree is the draw, but college production has stayed modest.",
-   null,
-   {
-    "clutch": 40
-   },
-   2
   ],
   [
    "Isaiah Myers",
@@ -1525,17 +1523,34 @@
    2
   ],
   [
-   "Tre Richardson",
+   "Chris Marshall",
    "WR",
-   "Louisville",
-   1672,
+   "Arkansas",
+   648,
    null,
-   null,
+   57,
    "",
-   "Sr at Louisville. Draft-eligible in 2027 and valued by KTC's devy market, but not on the Draft Sharks or Dynasty Nerds boards yet.",
+   "6-3, 213-lb former five-star (Texas A&M) who passed through Ole Miss, Kilgore College and Boise State before Arkansas. Big-bodied outside target with build-up speed. 2026: 43-633-2. In his last season of eligibility, so no return risk; the recruiting pedigree is the draw, but college production has stayed modest.",
    null,
-   {},
-   1
+   {
+    "clutch": 40
+   },
+   3
+  ],
+  [
+   "Patrick Overmyer",
+   "TE",
+   "Houston",
+   1416,
+   null,
+   null,
+   "May return",
+   "6'5\", 240 lb move tight end (2023 recruit) who transferred from UTSA to replace Tanner Koziol. He had a productive 2026 with 63 catches for 709 yards and 8 TD in 12 games. When he signed in January he had two years of eligibility, so he could return in 2027.",
+   null,
+   {
+    "clutch": 50
+   },
+   2
   ],
   [
    "Benjamin Brahmer",
@@ -1551,21 +1566,6 @@
     "pfk": 58
    },
    3
-  ],
-  [
-   "Patrick Overmyer",
-   "TE",
-   "Houston",
-   1341,
-   null,
-   null,
-   "May return",
-   "6'5\", 240 lb move tight end (2023 recruit) who transferred from UTSA to replace Tanner Koziol. He had a productive 2026 with 63 catches for 709 yards and 8 TD in 12 games. When he signed in January he had two years of eligibility, so he could return in 2027.",
-   null,
-   {
-    "clutch": 50
-   },
-   2
   ],
   [
    "Kam Davis",
@@ -1598,17 +1598,19 @@
    2
   ],
   [
-   "Caden Durham",
-   "RB",
-   "LSU",
-   1630,
+   "Jelani Thurman",
+   "TE",
+   "North Carolina",
+   1240,
    null,
    null,
-   "",
-   "5'9\", 204-lb junior. As a freshman he flashed as a quick, explosive one-cut back, but he has been nearly invisible in 2026: 12 car, 36 yds, 0 TD and no catches in 4 logged games, behind Harlem Berry. He briefly entered the portal in January before returning. Technically draft-eligible, but a 2027 return or transfer looks far more likely than declaring.",
+   "Stock up",
+   "The Ohio State transfer has 45 catches and 8 TDs in 9 games, and Reid sees him as a Round 3 target (ESPN, Nov 15). Not yet on the Draft Sharks or Dynasty Nerds boards; senior/upperclass transfer, so 2027-eligible.",
    null,
-   {},
-   1
+   {
+    "clutch": 47
+   },
+   2
   ],
   [
    "Peter Clarke",
@@ -1627,34 +1629,6 @@
    2
   ],
   [
-   "Drake Lindsey",
-   "QB",
-   "Minnesota",
-   1625,
-   null,
-   null,
-   "",
-   "RS So at Minnesota (high school class of 2024). Draft-eligible in 2027 and valued by KTC's devy market, but not on the Draft Sharks or Dynasty Nerds boards yet.",
-   null,
-   {},
-   1
-  ],
-  [
-   "Jelani Thurman",
-   "TE",
-   "North Carolina",
-   1163,
-   null,
-   null,
-   "Stock up",
-   "The Ohio State transfer has 45 catches and 8 TDs in 9 games, and Reid sees him as a Round 3 target (ESPN, Nov 15). Not yet on the Draft Sharks or Dynasty Nerds boards; senior/upperclass transfer, so 2027-eligible.",
-   null,
-   {
-    "clutch": 47
-   },
-   2
-  ],
-  [
    "Braylon Staley",
    "WR",
    "Tennessee",
@@ -1668,6 +1642,21 @@
     "pfk": 42
    },
    3
+  ],
+  [
+   "Dylan Raiola",
+   "QB",
+   "Oregon",
+   1163,
+   null,
+   null,
+   "Stock up",
+   "Former five-star recruit. Got the start against UCLA on Oct 10 with Moore out but went 6 for 43 yards with two interceptions and was benched for third-stringer Brock Thomas. Audition went badly; was one of Oregon's options again with Moore out against Nebraska. Update Nov 7: Now Oregon's starter, he went 25 of 40 for 257 yards, 2 TDs and no INTs in a 41-28 road win over Ohio State. It is a clear rebound from his rough UCLA outing. Update Nov 17: He threw for 341 yards and 4 TDs in a 31-7 win over Michigan on Nov 14, including a perfect 8/8 for 133 yards and 2 TDs in the first quarter. He is the starter with Dante Moore out for the year. Update Nov 26: Went 21-of-34 for 234 yards with 1 TD and 0 INT in Oregon's 45-7 win at Michigan State (Nov 20/21), still starting in place of the injured Dante Moore.",
+   null,
+   {
+    "ftp": 48
+   },
+   2
   ],
   [
    "Beau Sparks",
@@ -1698,21 +1687,6 @@
    2
   ],
   [
-   "Dylan Raiola",
-   "QB",
-   "Oregon",
-   1089,
-   null,
-   null,
-   "Stock up",
-   "Former five-star recruit. Got the start against UCLA on Oct 10 with Moore out but went 6 for 43 yards with two interceptions and was benched for third-stringer Brock Thomas. Audition went badly; was one of Oregon's options again with Moore out against Nebraska. Update Nov 7: Now Oregon's starter, he went 25 of 40 for 257 yards, 2 TDs and no INTs in a 41-28 road win over Ohio State. It is a clear rebound from his rough UCLA outing. Update Nov 17: He threw for 341 yards and 4 TDs in a 31-7 win over Michigan on Nov 14, including a perfect 8/8 for 133 yards and 2 TDs in the first quarter. He is the starter with Dante Moore out for the year. Update Nov 26: Went 21-of-34 for 234 yards with 1 TD and 0 INT in Oregon's 45-7 win at Michigan State (Nov 20/21), still starting in place of the injured Dante Moore.",
-   null,
-   {
-    "ftp": 48
-   },
-   2
-  ],
-  [
    "Jayce Brown",
    "WR",
    "LSU",
@@ -1721,6 +1695,19 @@
    null,
    "",
    "5'11\", 176-lb senior transfer from Kansas State (41 rec, 712 yds, 5 TD in 2025). He's a slippery, quick separator with downfield speed, but his thin frame invites durability questions. His LSU season has fizzled: 8 rec, 89 yds, 0 TD with 2 drops, and no logged catches since Oct 3. I couldn't confirm whether he's injured or just phased out.",
+   null,
+   {},
+   1
+  ],
+  [
+   "Drake Lindsey",
+   "QB",
+   "Minnesota",
+   1551,
+   null,
+   null,
+   "",
+   "RS So at Minnesota (high school class of 2024). Draft-eligible in 2027 and valued by KTC's devy market, but not on the Draft Sharks or Dynasty Nerds boards yet.",
    null,
    {},
    1
@@ -1739,6 +1726,19 @@
     "ftp": 45
    },
    2
+  ],
+  [
+   "Caden Durham",
+   "RB",
+   "LSU",
+   1477,
+   null,
+   null,
+   "",
+   "5'9\", 204-lb junior. As a freshman he flashed as a quick, explosive one-cut back, but he has been nearly invisible in 2026: 12 car, 36 yds, 0 TD and no catches in 4 logged games, behind Harlem Berry. He briefly entered the portal in January before returning. Technically draft-eligible, but a 2027 return or transfer looks far more likely than declaring.",
+   null,
+   {},
+   1
   ],
   [
    "A'Marion Peterson",
@@ -1771,6 +1771,19 @@
    1
   ],
   [
+   "Isaiah Horton",
+   "WR",
+   "Texas A&M",
+   1448,
+   null,
+   null,
+   "",
+   "6'4\", 215-lb grad transfer on his third school (Miami, then Alabama, now Texas A&M). He's a big-bodied possession and red-zone target who wins on contested catches but lacks elite separation or speed. 2026: 28 rec, 392 yds, 3 TD (14.0 avg). Production has been modest every year (career high: 616 yds in 2024). Late-round dynasty flier.",
+   null,
+   {},
+   1
+  ],
+  [
    "Brad Jackson",
    "QB",
    "Texas State",
@@ -1783,19 +1796,6 @@
    {
     "ftp": 57
    },
-   1
-  ],
-  [
-   "Isaiah Horton",
-   "WR",
-   "Texas A&M",
-   1448,
-   null,
-   null,
-   "",
-   "6'4\", 215-lb grad transfer on his third school (Miami, then Alabama, now Texas A&M). He's a big-bodied possession and red-zone target who wins on contested catches but lacks elite separation or speed. 2026: 28 rec, 392 yds, 3 TD (14.0 avg). Production has been modest every year (career high: 616 yds in 2024). Late-round dynasty flier.",
-   null,
-   {},
    1
   ],
   [
@@ -1883,19 +1883,6 @@
    1
   ],
   [
-   "Aneyas Williams",
-   "RB",
-   "Notre Dame",
-   1234,
-   null,
-   null,
-   "",
-   "5'10\", 210. Shifty all-purpose back who moved into Notre Dame's starting role in 2026. He contributes as a receiver, but the rushing volume has been modest: 73 carries, 333 yds (4.6), 4 TD, plus 11-123-1 receiving in 9 games. True junior; with such a short résumé, a return to school in 2027 is plausible.",
-   null,
-   {},
-   1
-  ],
-  [
    "Easton Messer",
    "WR",
    "Florida Atlantic",
@@ -1904,6 +1891,19 @@
    68,
    "",
    "5-9, 190-lb slot who transferred from Western Kentucky to Florida Atlantic. High-volume possession receiver, sharp underneath with reliable hands. 2026: 74-898-9 after a 104-catch 2025. Redshirt senior in his final year, so no return risk; size and speed limit him to a slot-only projection.",
+   null,
+   {},
+   1
+  ],
+  [
+   "Demond Williams Jr.",
+   "QB",
+   "Washington",
+   1214,
+   null,
+   null,
+   "",
+   "5'11\", 190. Undersized dual-threat quarterback with a quick release who stayed at Washington. He was efficient in 2025 (69.5%, 3,065 yds, 25 TD, 8 INT, 611 rush yds). 2026 so far: 142/220 (64.5%), 1,667 yds, 11 TD, 4 INT, plus 254 rush yds and 2 TD. His size limits his NFL projection. True junior who could return in 2027.",
    null,
    {},
    1
@@ -1935,19 +1935,6 @@
    0
   ],
   [
-   "Demond Williams Jr.",
-   "QB",
-   "Washington",
-   1214,
-   null,
-   null,
-   "",
-   "5'11\", 190. Undersized dual-threat quarterback with a quick release who stayed at Washington. He was efficient in 2025 (69.5%, 3,065 yds, 25 TD, 8 INT, 611 rush yds). 2026 so far: 142/220 (64.5%), 1,667 yds, 11 TD, 4 INT, plus 254 rush yds and 2 TD. His size limits his NFL projection. True junior who could return in 2027.",
-   null,
-   {},
-   1
-  ],
-  [
    "Micahi Danzy",
    "WR",
    "Florida State",
@@ -1969,6 +1956,19 @@
    73,
    "",
    "6'4\", 255. Route-running tight end with good hands; his blocking is still developing. He went from Arizona to New Mexico, where he was first-team All-MWC in 2025 (56-560-4), then transferred to Cal for 2026. His Cal season has been a bust so far: an undisclosed injury cost him time and he has only 2 catches for 14 yds. He has junior eligibility left, so he could return in 2027.",
+   null,
+   {},
+   1
+  ],
+  [
+   "Aneyas Williams",
+   "RB",
+   "Notre Dame",
+   1159,
+   null,
+   null,
+   "",
+   "5'10\", 210. Shifty all-purpose back who moved into Notre Dame's starting role in 2026. He contributes as a receiver, but the rushing volume has been modest: 73 carries, 333 yds (4.6), 4 TD, plus 11-123-1 receiving in 9 games. True junior; with such a short résumé, a return to school in 2027 is plausible.",
    null,
    {},
    1
@@ -2042,7 +2042,7 @@
    "Danny Scudero",
    "WR",
    "Colorado",
-   792,
+   793,
    null,
    null,
    "",
@@ -2094,7 +2094,7 @@
    "Nic Anderson",
    "WR",
    "Kentucky",
-   657,
+   658,
    null,
    null,
    "",
@@ -2148,37 +2148,37 @@
    "Malachi Toney",
    "WR",
    "MIAMI",
-   8444
+   8465
   ],
   [
    "Keelon Russell",
    "QB",
    "ALA",
-   4309
-  ],
-  [
-   "Nate Sheppard",
-   "RB",
-   "DUKE",
-   3938
+   4383
   ],
   [
    "Bo Jackson",
    "RB",
    "OSU",
-   3889
+   4024
   ],
   [
    "Kamario Taylor",
    "QB",
    "MSST",
-   3867
+   4016
+  ],
+  [
+   "Nate Sheppard",
+   "RB",
+   "DUKE",
+   3878
   ],
   [
    "Dakorien Moore",
    "WR",
    "ORE",
-   3614
+   3610
   ],
   [
    "Caleb Hawkins",
@@ -2196,7 +2196,7 @@
    "JJ Buchanan",
    "WR",
    "MICH",
-   2165
+   2176
   ],
   [
    "Jaron-Keawe Sagapolutele",
@@ -2206,7 +2206,7 @@
   ]
  ],
  "researchedAt": "2026-12-01",
- "ktcAt": "Dec 21, 2026",
+ "ktcAt": "Dec 22, 2026",
  "sourceVersions": {
   "bbgg": "Dec 1",
   "pfk": "Nov 30",
