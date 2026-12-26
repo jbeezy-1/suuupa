@@ -1,5 +1,5 @@
 {
- "asOf": "Dec 24, 2026",
+ "asOf": "Dec 25, 2026",
  "draftClass": 2027,
  "watchClass": 2028,
  "boardNote": "A consensus of seven superflex rookie sources. Each player's spot is the average of his ranks; being left off a board that goes deep enough to have ranked him counts against him, and players in Mel Kiper's top 25 get a small bump. FantasyTrade.pro orders by projected pick value, so it runs QB-heavy. Only draft-eligible players are listed; younger devy players are in the watch list below.",
@@ -28,7 +28,7 @@
    "Drew Mestemaker",
    "QB",
    "Oklahoma State",
-   7911,
+   7927,
    2,
    3,
    "Stock up",
@@ -46,7 +46,7 @@
    "Charlie Becker",
    "WR",
    "Indiana",
-   7417,
+   7479,
    6,
    2,
    "Stock up",
@@ -82,7 +82,7 @@
    "Jadan Baugh",
    "RB",
    "Florida",
-   6869,
+   6778,
    null,
    4,
    "",
@@ -154,7 +154,7 @@
    "Cam Coleman",
    "WR",
    "Texas",
-   4175,
+   4131,
    null,
    6,
    "Stock down",
@@ -172,7 +172,7 @@
    "Kewan Lacy",
    "RB",
    "Ole Miss",
-   4293,
+   4321,
    null,
    9,
    "Injury",
@@ -226,7 +226,7 @@
    "Jackson Harris",
    "WR",
    "LSU",
-   4534,
+   4582,
    16,
    15,
    "Injury",
@@ -243,7 +243,7 @@
    "Ahmad Hardy",
    "RB",
    "Missouri",
-   3453,
+   3367,
    null,
    18,
    "Banged up",
@@ -279,7 +279,7 @@
    "Reed Harris",
    "WR",
    "Arizona State",
-   4240,
+   4186,
    21,
    14,
    "Stock up",
@@ -400,7 +400,7 @@
    "Ryan Wingo",
    "WR",
    "Texas",
-   2742,
+   2766,
    null,
    23,
    "",
@@ -436,7 +436,7 @@
    "LaNorris Sellers",
    "QB",
    "South Carolina",
-   3169,
+   3168,
    null,
    30,
    "",
@@ -453,7 +453,7 @@
    "Bryant Wesco Jr.",
    "WR",
    "Clemson",
-   2708,
+   2796,
    null,
    31,
    "",
@@ -652,7 +652,7 @@
    "Jamal Roberts",
    "RB",
    "Missouri",
-   1925,
+   1999,
    null,
    21,
    "Banged up",
@@ -841,19 +841,6 @@
    4
   ],
   [
-   "Wayne Knight",
-   "RB",
-   "UCLA",
-   2341,
-   null,
-   47,
-   "",
-   "5'7\", 193-lb grad transfer from James Madison. He's a low-center-of-gravity, elusive scatback with quick feet who contributes in the passing game. His size will push him to a committee or change-of-pace role in the NFL. 2026: 128 car, 789 yds, 13 TD plus 155 rec yds and 2 TD for a winning UCLA team, with several 100-yd games. Fantasy appeal is TD- and PPR-driven.",
-   null,
-   {},
-   2
-  ],
-  [
    "Collin Dixon",
    "WR",
    "Illinois",
@@ -868,6 +855,19 @@
     "pfk": 34
    },
    3
+  ],
+  [
+   "Wayne Knight",
+   "RB",
+   "UCLA",
+   2271,
+   null,
+   47,
+   "",
+   "5'7\", 193-lb grad transfer from James Madison. He's a low-center-of-gravity, elusive scatback with quick feet who contributes in the passing game. His size will push him to a committee or change-of-pace role in the NFL. 2026: 128 car, 789 yds, 13 TD plus 155 rec yds and 2 TD for a winning UCLA team, with several 100-yd games. Fantasy appeal is TD- and PPR-driven.",
+   null,
+   {},
+   2
   ],
   [
    "J'Koby Williams",
@@ -1058,6 +1058,19 @@
    3
   ],
   [
+   "DJ Vonnahme",
+   "TE",
+   "Iowa",
+   1335,
+   null,
+   28,
+   "",
+   "6'4\", 241-lb in-state tight end. His 2025 breakout (29 rec, 434 yds, 3 TD) earned preseason All-America buzz. He's a fluid athlete who threatens the seam and is a willing blocker in Iowa's TE-friendly system. 2026 has been quiet: 16 rec, 175 yds, 0 TD, and he missed the Northern Iowa game. Listed as a redshirt sophomore in some sources; technically eligible, but a 2027 return looks more likely than declaring.",
+   null,
+   {},
+   2
+  ],
+  [
    "Michael Hawkins Jr.",
    "QB",
    "West Virginia",
@@ -1086,19 +1099,6 @@
     "clutch": 24
    },
    1
-  ],
-  [
-   "DJ Vonnahme",
-   "TE",
-   "Iowa",
-   1260,
-   null,
-   28,
-   "",
-   "6'4\", 241-lb in-state tight end. His 2025 breakout (29 rec, 434 yds, 3 TD) earned preseason All-America buzz. He's a fluid athlete who threatens the seam and is a willing blocker in Iowa's TE-friendly system. 2026 has been quiet: 16 rec, 175 yds, 0 TD, and he missed the Northern Iowa game. Listed as a redshirt sophomore in some sources; technically eligible, but a 2027 return looks more likely than declaring.",
-   null,
-   {},
-   2
   ],
   [
    "DJ Lagway",
@@ -1190,7 +1190,7 @@
    "Quintrevion Wisner",
    "RB",
    "Florida State",
-   1321,
+   1322,
    null,
    null,
    "Stock down",
@@ -1201,21 +1201,6 @@
     "pfk": 49
    },
    3
-  ],
-  [
-   "Darius Taylor",
-   "RB",
-   "Minnesota",
-   1781,
-   null,
-   null,
-   "",
-   "Sr at Minnesota (high school class of 2023). Draft-eligible in 2027 and valued by KTC's devy market, but not on the Draft Sharks or Dynasty Nerds boards yet.",
-   null,
-   {
-    "bbgg": 46
-   },
-   2
   ],
   [
    "Ian Strong",
@@ -1229,6 +1214,21 @@
    null,
    {
     "bbgg": 32
+   },
+   2
+  ],
+  [
+   "Darius Taylor",
+   "RB",
+   "Minnesota",
+   1705,
+   null,
+   null,
+   "",
+   "Sr at Minnesota (high school class of 2023). Draft-eligible in 2027 and valued by KTC's devy market, but not on the Draft Sharks or Dynasty Nerds boards yet.",
+   null,
+   {
+    "bbgg": 46
    },
    2
   ],
@@ -1405,6 +1405,19 @@
    1
   ],
   [
+   "Jordan Marshall",
+   "RB",
+   "Michigan",
+   1731,
+   null,
+   null,
+   "",
+   "5'10\", 220. Compact, physical early-down runner who came back to Michigan for 2026. His efficiency has dropped sharply: 88 carries, 323 yds (3.7 ypc), 5 TD, with little receiving work (about 4-47) through 9 games. He played through a nagging lower-body injury in September. True junior, so a return to school in 2027 is possible.",
+   null,
+   {},
+   1
+  ],
+  [
    "CJ Bailey",
    "QB",
    "NC State",
@@ -1418,19 +1431,6 @@
     "ftp": 42
    },
    3
-  ],
-  [
-   "Jordan Marshall",
-   "RB",
-   "Michigan",
-   1731,
-   null,
-   null,
-   "",
-   "5'10\", 220. Compact, physical early-down runner who came back to Michigan for 2026. His efficiency has dropped sharply: 88 carries, 323 yds (3.7 ypc), 5 TD, with little receiving work (about 4-47) through 9 games. He played through a nagging lower-body injury in September. True junior, so a return to school in 2027 is possible.",
-   null,
-   {},
-   1
   ],
   [
    "Isaiah Myers",
@@ -1568,21 +1568,6 @@
    1
   ],
   [
-   "Patrick Overmyer",
-   "TE",
-   "Houston",
-   1344,
-   null,
-   null,
-   "May return",
-   "6'5\", 240 lb move tight end (2023 recruit) who transferred from UTSA to replace Tanner Koziol. He had a productive 2026 with 63 catches for 709 yards and 8 TD in 12 games. When he signed in January he had two years of eligibility, so he could return in 2027.",
-   null,
-   {
-    "clutch": 50
-   },
-   2
-  ],
-  [
    "Jayce Brown",
    "WR",
    "LSU",
@@ -1657,6 +1642,21 @@
    3
   ],
   [
+   "Patrick Overmyer",
+   "TE",
+   "Houston",
+   1193,
+   null,
+   null,
+   "May return",
+   "6'5\", 240 lb move tight end (2023 recruit) who transferred from UTSA to replace Tanner Koziol. He had a productive 2026 with 63 catches for 709 yards and 8 TD in 12 games. When he signed in January he had two years of eligibility, so he could return in 2027.",
+   null,
+   {
+    "clutch": 50
+   },
+   2
+  ],
+  [
    "Dylan Raiola",
    "QB",
    "Oregon",
@@ -1703,7 +1703,7 @@
    "Caden Durham",
    "RB",
    "LSU",
-   1552,
+   1554,
    null,
    null,
    "",
@@ -1857,36 +1857,10 @@
    1
   ],
   [
-   "Brandon Inniss",
-   "WR",
-   "Ohio State",
-   1249,
-   null,
-   null,
-   "",
-   "6'0\", 197. Former five-star recruit who plays mostly in the slot and returns kicks. Reported to run in the 4.3s, with reliable hands, but he has struggled to separate against inside coverage. He has never been more than a third or fourth option (2025: 36-271-3). 2026 is listed at about 11 catches, 153 yds, 1 TD, and he missed two games with an undisclosed injury before Northwestern. Senior.",
-   null,
-   {},
-   1
-  ],
-  [
-   "Kamari Moulton",
-   "RB",
-   "Iowa",
-   null,
-   null,
-   66,
-   "",
-   "5-9, 211-lb compact back with good vision and contact balance, a fit in Iowa's zone scheme. 2026: 86-541-4 (6.3 per carry) in six games, including 208 yards at Washington and 183 vs. Northern Illinois; no stats logged after Oct. 24. Redshirt junior, so eligible, but he could come back for a final year.",
-   null,
-   {},
-   1
-  ],
-  [
    "Demond Williams Jr.",
    "QB",
    "Washington",
-   1214,
+   1288,
    null,
    null,
    "",
@@ -1920,6 +1894,32 @@
    null,
    {},
    0
+  ],
+  [
+   "Brandon Inniss",
+   "WR",
+   "Ohio State",
+   1249,
+   null,
+   null,
+   "",
+   "6'0\", 197. Former five-star recruit who plays mostly in the slot and returns kicks. Reported to run in the 4.3s, with reliable hands, but he has struggled to separate against inside coverage. He has never been more than a third or fourth option (2025: 36-271-3). 2026 is listed at about 11 catches, 153 yds, 1 TD, and he missed two games with an undisclosed injury before Northwestern. Senior.",
+   null,
+   {},
+   1
+  ],
+  [
+   "Kamari Moulton",
+   "RB",
+   "Iowa",
+   null,
+   null,
+   66,
+   "",
+   "5-9, 211-lb compact back with good vision and contact balance, a fit in Iowa's zone scheme. 2026: 86-541-4 (6.3 per carry) in six games, including 208 yards at Washington and 183 vs. Northern Illinois; no stats logged after Oct. 24. Redshirt junior, so eligible, but he could come back for a final year.",
+   null,
+   {},
+   1
   ],
   [
    "Easton Messer",
@@ -1964,7 +1964,7 @@
    "Aneyas Williams",
    "RB",
    "Notre Dame",
-   1159,
+   1160,
    null,
    null,
    "",
@@ -2166,13 +2166,13 @@
    "Kamario Taylor",
    "QB",
    "MSST",
-   3937
+   3850
   ],
   [
    "Nate Sheppard",
    "RB",
    "DUKE",
-   3742
+   3777
   ],
   [
    "Dakorien Moore",
@@ -2206,7 +2206,7 @@
   ]
  ],
  "researchedAt": "2026-12-01",
- "ktcAt": "Dec 24, 2026",
+ "ktcAt": "Dec 25, 2026",
  "sourceVersions": {
   "bbgg": "Dec 1",
   "pfk": "Nov 30",
